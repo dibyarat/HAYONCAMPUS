@@ -36,9 +36,26 @@
   --font-wordmark: 'Baloo 2', cursive, sans-serif;
 }
 
-/* Dark Theme via pure CSS media query — no JS or manual state needed */
+/* Dark Theme via data-theme or OS preference */
+:root[data-theme="dark"] {
+  --color-bg: #120F24;
+  --color-text: #FFFFFF;
+  --color-card: #1B1733;
+  --color-muted: #A9A4C4;
+  --color-border: rgb(255 255 255 / 13%);
+  --color-primary: #8758F5;
+  --color-accent: #D946A8;
+  --color-blue: #19A3E9;
+  --gradient-brand: linear-gradient(120deg, #19A3E9, #8758F5 50%, #D946A8);
+  --glass-surface: color-mix(in srgb, #FFFFFF 7%, transparent);
+  --card-shadow: 0 30px 60px -30px rgb(0 0 0 / 55%);
+  --glow-blue: rgba(25, 163, 233, 0.28);
+  --glow-pink: rgba(217, 70, 168, 0.25);
+  --backdrop-mark-opacity: 0.30;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --color-bg: #120F24;
     --color-text: #FFFFFF;
     --color-card: #1B1733;
@@ -282,22 +299,58 @@ button {
   transform: translateY(0);
 }
 
+:root[data-theme="dark"] .btn-glass {
+  background: rgba(255, 255, 255, 0.06);
+  color: #93C5FD;
+  border-color: rgba(59, 130, 246, 0.45);
+}
+
+:root[data-theme="dark"] .btn-glass:hover {
+  background: rgba(37, 99, 235, 0.16);
+  border-color: #60A5FA;
+  color: #FFFFFF;
+}
+
+:root[data-theme="dark"] .btn-glass:active {
+  background: rgba(37, 99, 235, 0.25);
+}
+
 @media (prefers-color-scheme: dark) {
-  .btn-glass {
+  :root:not([data-theme="light"]) .btn-glass {
     background: rgba(255, 255, 255, 0.06);
     color: #93C5FD;
     border-color: rgba(59, 130, 246, 0.45);
   }
 
-  .btn-glass:hover {
+  :root:not([data-theme="light"]) .btn-glass:hover {
     background: rgba(37, 99, 235, 0.16);
     border-color: #60A5FA;
     color: #FFFFFF;
   }
 
-  .btn-glass:active {
+  :root:not([data-theme="light"]) .btn-glass:active {
     background: rgba(37, 99, 235, 0.25);
   }
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--glass-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.theme-toggle-btn:hover {
+  border-color: #2563EB;
+  background: rgba(37, 99, 235, 0.12);
+  transform: translateY(-1px);
 }
 
 .btn-full {

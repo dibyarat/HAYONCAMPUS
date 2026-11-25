@@ -129,3 +129,38 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+/* ========================================================
+   DAY / NIGHT THEME TOGGLE
+   ======================================================== */
+(function initThemeToggle() {
+  const STORAGE_KEY = 'hayoncampus-theme';
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggleBtn');
+  const sun = document.getElementById('themeIconSun');
+  const moon = document.getElementById('themeIconMoon');
+
+  function getEffectiveTheme() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    if (sun && moon) {
+      sun.style.display = theme === 'dark' ? 'block' : 'none';
+      moon.style.display = theme === 'dark' ? 'none' : 'block';
+    }
+  }
+
+  applyTheme(getEffectiveTheme());
+
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem(STORAGE_KEY, next);
+      applyTheme(next);
+    });
+  }
+})();
