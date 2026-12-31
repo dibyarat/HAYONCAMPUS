@@ -32,7 +32,7 @@ export function HomePage() {
         <div className="flex items-center justify-between px-4 pt-3 md:hidden">
           <span className="font-wordmark text-lg font-extrabold">
             <span>Hayon</span>
-            <span style={{ color: 'var(--color-btn-primary)' }}>Campus</span>
+            <span style={{ color: 'var(--accent-text)' }}>Campus</span>
           </span>
           <ThemeToggle />
         </div>

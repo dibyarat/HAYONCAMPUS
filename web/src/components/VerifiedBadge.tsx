@@ -13,7 +13,7 @@ export function VerifiedBadge({ verified = true, size = 'sm' }: VerifiedBadgePro
       title="Verified student"
       aria-label="Verified student"
       className="inline-flex shrink-0 items-center"
-      style={{ color: 'var(--color-btn-primary)' }}
+      style={{ color: 'var(--accent-micro)' }}
     >
       <BadgeCheck className={cls} aria-hidden="true" />
     </span>

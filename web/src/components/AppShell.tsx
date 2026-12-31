@@ -121,7 +121,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     to={item.to}
                     className="flex items-center justify-center gap-3.5 rounded-full px-3 py-2.5 text-[15px] font-medium hc-hover xl:justify-start"
                     style={({ isActive }) => ({
-                      color: isActive ? 'var(--color-btn-primary)' : 'var(--color-text)',
+                      color: isActive ? 'var(--accent-text)' : 'var(--text-primary)',
                       backgroundColor: isActive ? 'var(--color-btn-primary-soft)' : undefined,
                       fontWeight: isActive ? 700 : 500,
                     })}
@@ -295,7 +295,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               aria-label={item.label}
               className="relative rounded-full p-2"
               style={({ isActive }) => ({
-                color: isActive ? 'var(--color-btn-primary)' : 'var(--color-muted)',
+                color: isActive ? 'var(--accent-text)' : 'var(--text-muted)',
               })}
             >
               <Icon className="h-5 w-5" />
