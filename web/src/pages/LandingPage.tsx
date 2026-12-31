@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react'
 import { BrandMark } from '../components/BrandMark.tsx'
+import { GlobalNetworkCanvas } from '../components/GlobalNetworkCanvas.tsx'
 import { ThemeToggle } from '../components/ThemeToggle.tsx'
 
 const CURRENT_YEAR = new Date().getFullYear()
@@ -195,9 +196,15 @@ export function LandingPage() {
 
         <main className="relative z-10 mx-auto w-full max-w-[1280px] flex-1 px-5 sm:px-8 lg:px-12">
           {/* 2. Split Hero + Segmented Privacy Post Inspector */}
-          <section className="grid items-center gap-12 py-16 md:py-24 lg:grid-cols-12 lg:gap-10">
+          <section className="relative grid items-center gap-12 py-16 md:py-24 lg:grid-cols-12 lg:gap-10">
+            {/* Subtle interactive 3D student constellation behind hero */}
+            <GlobalNetworkCanvas
+              variant="hero"
+              className="pointer-events-none absolute -inset-x-8 -inset-y-4 z-0 opacity-75"
+            />
+
             {/* Left Copy with Staggered Entrance (0ms, 70ms, 140ms, 200ms) */}
-            <div className="space-y-6 lg:col-span-6">
+            <div className="relative z-10 space-y-6 lg:col-span-6">
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -282,7 +289,7 @@ export function LandingPage() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.42, delay: 0.2, ease: HERO_EASE }}
-              className="lg:col-span-6"
+              className="relative z-10 lg:col-span-6"
             >
               <div className="hc-bento rounded-[24px] p-5 sm:p-6">
                 {/* Privacy Bar + Segmented Live Thread | Inspect Pill Toggle */}
@@ -727,28 +734,38 @@ export function LandingPage() {
             transition={{ duration: 0.35, ease: HERO_EASE }}
             className="scroll-mt-20 py-16 md:py-24"
           >
-            <div className="hc-bento overflow-hidden rounded-[24px] p-6 sm:p-10">
-              <div className="mb-8 max-w-2xl space-y-2.5">
-                <div className="inline-flex items-center gap-2">
-                  <Globe
-                    className="h-5 w-5"
-                    style={{ color: 'var(--md-primary)' }}
-                    aria-hidden="true"
-                  />
-                  <span
-                    className="font-mono-meta text-xs font-bold uppercase tracking-wider"
-                    style={{ color: 'var(--md-primary)' }}
-                  >
-                    Borderless student topics
-                  </span>
+            <div className="hc-bento relative overflow-hidden rounded-[24px] p-6 sm:p-10">
+              <div className="mb-8 grid items-center gap-8 lg:grid-cols-12">
+                <div className="space-y-2.5 lg:col-span-7">
+                  <div className="inline-flex items-center gap-2">
+                    <Globe
+                      className="h-5 w-5"
+                      style={{ color: 'var(--md-primary)' }}
+                      aria-hidden="true"
+                    />
+                    <span
+                      className="font-mono-meta text-xs font-bold uppercase tracking-wider"
+                      style={{ color: 'var(--md-primary)' }}
+                    >
+                      Borderless student topics
+                    </span>
+                  </div>
+                  <h2 className="font-display text-3xl font-semibold tracking-[-0.5px] sm:text-4xl">
+                    All colleges, all countries
+                  </h2>
+                  <p className="text-base leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                    No university walls or institutional silos. Follow topics across every campus
+                    worldwide — hover to pause.
+                  </p>
                 </div>
-                <h2 className="font-display text-3xl font-semibold tracking-[-0.5px] sm:text-4xl">
-                  All colleges, all countries
-                </h2>
-                <p className="text-base leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                  No university walls or institutional silos. Follow topics across every campus
-                  worldwide — hover to pause.
-                </p>
+
+                {/* Interactive Three.js 3D Orbital Student Globe */}
+                <div className="flex justify-center lg:col-span-5 lg:justify-end">
+                  <GlobalNetworkCanvas
+                    variant="globe"
+                    className="h-52 w-52 sm:h-60 sm:w-60"
+                  />
+                </div>
               </div>
 
               <div className="hc-marquee-group">
