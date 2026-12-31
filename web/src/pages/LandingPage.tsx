@@ -132,9 +132,6 @@ export function LandingPage() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative flex min-h-screen flex-col overflow-x-clip">
-        {/* Subtle radial Electric Blue / Vibrant Pink hero aura */}
-        <div className="hc-hero-aura" aria-hidden="true" />
-
         {/* 1. Sticky Translucent Header */}
         <header
           className="hc-glass sticky top-0 z-30 border-b"

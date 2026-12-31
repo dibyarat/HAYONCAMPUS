@@ -478,15 +478,6 @@ textarea::placeholder {
   transform: translateY(-4px);
 }
 
-.hc-hero-aura {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(620px circle at 18% 12%, rgb(37 99 235 / 11%), transparent 60%),
-    radial-gradient(540px circle at 84% 18%, rgb(181 0 93 / 9%), transparent 58%);
-}
-
 .hc-nested-tile {
   background-color: var(--bg-nested);
   border: 1px solid var(--border-subtle);
