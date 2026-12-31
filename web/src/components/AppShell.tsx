@@ -119,7 +119,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <NavLink
                     key={item.to}
                     to={item.to}
-                    className="flex items-center justify-center gap-3.5 rounded-full px-3 py-2.5 text-[15px] font-medium hc-hover xl:justify-start"
+                    className="flex items-center justify-center gap-3.5 rounded-lg px-3 py-2.5 text-[15px] font-medium hc-hover xl:justify-start"
                     style={({ isActive }) => ({
                       color: isActive ? 'var(--accent-text)' : 'var(--text-primary)',
                       backgroundColor: isActive ? 'var(--color-btn-primary-soft)' : undefined,
@@ -269,7 +269,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         type="button"
         onClick={() => openCompose({ kind: 'new' })}
         aria-label="New post"
-        className="hc-btn-primary fixed bottom-20 right-4 z-30 h-12 w-12 rounded-full p-0 shadow-lg md:hidden"
+        className="hc-btn-primary fixed bottom-20 right-4 z-30 h-12 w-12 rounded-lg p-0 shadow-lg md:hidden"
       >
         <Feather className="h-5 w-5" />
       </button>
