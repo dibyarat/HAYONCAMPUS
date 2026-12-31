@@ -198,7 +198,7 @@ export function MessagesPage() {
                     {c.unread && (
                       <span
                         className="h-2.5 w-2.5 shrink-0 rounded-full"
-                        style={{ backgroundColor: '#2563EB' }}
+                        style={{ backgroundColor: 'var(--color-btn-primary)' }}
                         aria-label="Unread conversation"
                       />
                     )}
@@ -314,7 +314,7 @@ export function MessagesPage() {
                         className="rounded-2xl px-3.5 py-2 text-sm whitespace-pre-wrap break-words"
                         style={
                           mine
-                            ? { backgroundColor: '#2563EB', color: '#FFFFFF' }
+                            ? { backgroundColor: 'var(--color-btn-primary)', color: '#FFFFFF' }
                             : {
                                 backgroundColor: 'var(--color-card)',
                                 border: '1px solid var(--color-border)',

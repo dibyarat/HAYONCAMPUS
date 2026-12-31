@@ -40,7 +40,7 @@ export function Avatar({ src, name, size = 'md', className = '' }: AvatarProps) 
     <span
       aria-hidden="true"
       className={`${dims} inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-white select-none ${className}`}
-      style={{ backgroundColor: '#2563EB' }}
+      style={{ backgroundColor: 'var(--color-btn-primary)' }}
     >
       {getInitials(name)}
     </span>

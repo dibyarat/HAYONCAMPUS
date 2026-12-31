@@ -67,7 +67,7 @@ export function VerifyEmailPage() {
       <div className="hc-card w-full max-w-md rounded-2xl p-6 sm:p-8">
         <div
           className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full"
-          style={{ backgroundColor: 'var(--color-btn-primary-soft)', color: '#2563EB' }}
+          style={{ backgroundColor: 'var(--color-btn-primary-soft)', color: 'var(--color-btn-primary)' }}
         >
           <MailCheck className="h-5 w-5" aria-hidden="true" />
         </div>

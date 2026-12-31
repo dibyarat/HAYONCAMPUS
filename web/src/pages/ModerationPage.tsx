@@ -96,7 +96,7 @@ export function ModerationPage() {
         style={{ borderColor: 'var(--color-border)' }}
       >
         <div className="flex items-center gap-2 px-4 py-3">
-          <ShieldAlert className="h-5 w-5" style={{ color: '#2563EB' }} aria-hidden="true" />
+          <ShieldAlert className="h-5 w-5" style={{ color: 'var(--color-btn-primary)' }} aria-hidden="true" />
           <h1 className="text-lg font-bold">Moderation</h1>
         </div>
         <div className="grid grid-cols-4" role="tablist" aria-label="Moderation queue">
@@ -123,7 +123,7 @@ export function ModerationPage() {
                 {active && (
                   <span
                     className="absolute bottom-0 left-1/2 h-0.5 w-12 -translate-x-1/2 rounded-full"
-                    style={{ backgroundColor: '#2563EB' }}
+                    style={{ backgroundColor: 'var(--color-btn-primary)' }}
                   />
                 )}
               </button>

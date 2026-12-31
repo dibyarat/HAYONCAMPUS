@@ -53,7 +53,7 @@ export function FollowListPage({ mode }: { mode: 'followers' | 'following' }) {
             {mode === 'followers' && (
               <span
                 className="absolute bottom-0 left-1/2 h-0.5 w-16 -translate-x-1/2 rounded-full"
-                style={{ backgroundColor: '#2563EB' }}
+                style={{ backgroundColor: 'var(--color-btn-primary)' }}
               />
             )}
           </Link>
@@ -66,7 +66,7 @@ export function FollowListPage({ mode }: { mode: 'followers' | 'following' }) {
             {mode === 'following' && (
               <span
                 className="absolute bottom-0 left-1/2 h-0.5 w-16 -translate-x-1/2 rounded-full"
-                style={{ backgroundColor: '#2563EB' }}
+                style={{ backgroundColor: 'var(--color-btn-primary)' }}
               />
             )}
           </Link>

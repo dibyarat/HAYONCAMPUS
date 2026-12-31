@@ -114,7 +114,7 @@ export function ExplorePage() {
                   {active && (
                     <span
                       className="absolute bottom-0 left-1/2 h-0.5 w-12 -translate-x-1/2 rounded-full"
-                      style={{ backgroundColor: '#2563EB' }}
+                      style={{ backgroundColor: 'var(--color-btn-primary)' }}
                     />
                   )}
                 </button>
@@ -224,7 +224,7 @@ export function ExplorePage() {
               style={{ borderColor: 'var(--color-border)' }}
             >
               <div className="flex items-center gap-2.5">
-                <Hash className="h-4 w-4" style={{ color: '#2563EB' }} />
+                <Hash className="h-4 w-4" style={{ color: 'var(--color-btn-primary)' }} />
                 <span className="font-semibold">#{t.tag}</span>
               </div>
               <span className="text-xs" style={{ color: 'var(--color-muted)' }}>

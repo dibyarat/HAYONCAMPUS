@@ -58,7 +58,7 @@ export function VerifyReturnPage() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-3 px-4 text-center">
-      <Loader2 className="h-8 w-8 animate-spin" style={{ color: '#2563EB' }} aria-label="Checking verification" />
+      <Loader2 className="h-8 w-8 animate-spin" style={{ color: 'var(--color-btn-primary)' }} aria-label="Checking verification" />
       <p className="text-sm font-medium">{statusText}</p>
     </div>
   )

@@ -15,15 +15,15 @@ function notificationMeta(n: Notification) {
     case 'like':
       return { icon: Heart, color: 'var(--color-danger)', text: 'liked your post' }
     case 'reply':
-      return { icon: MessageCircle, color: '#2563EB', text: 'replied to your post' }
+      return { icon: MessageCircle, color: 'var(--color-btn-primary)', text: 'replied to your post' }
     case 'repost':
       return { icon: Repeat2, color: 'var(--color-success)', text: 'reposted your post' }
     case 'quote':
-      return { icon: Quote, color: '#2563EB', text: 'quoted your post' }
+      return { icon: Quote, color: 'var(--color-btn-primary)', text: 'quoted your post' }
     case 'follow':
-      return { icon: UserPlus, color: '#2563EB', text: 'followed you' }
+      return { icon: UserPlus, color: 'var(--color-btn-primary)', text: 'followed you' }
     case 'mention':
-      return { icon: AtSign, color: '#2563EB', text: 'mentioned you' }
+      return { icon: AtSign, color: 'var(--color-btn-primary)', text: 'mentioned you' }
   }
 }
 

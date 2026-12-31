@@ -60,7 +60,7 @@ export function ReportModal({ target, onClose }: ReportModalProps) {
                 htmlFor={inputId}
                 className="flex cursor-pointer items-start gap-3 rounded-xl border p-3 hc-hover"
                 style={{
-                  borderColor: reason === opt.value ? '#2563EB' : 'var(--color-border)',
+                  borderColor: reason === opt.value ? 'var(--color-btn-primary)' : 'var(--color-border)',
                   backgroundColor: reason === opt.value ? 'var(--color-btn-primary-soft)' : 'transparent',
                 }}
               >
@@ -71,7 +71,7 @@ export function ReportModal({ target, onClose }: ReportModalProps) {
                   value={opt.value}
                   checked={reason === opt.value}
                   onChange={() => setReason(opt.value)}
-                  className="mt-1 accent-[#2563EB]"
+                  className="mt-1 accent-[var(--color-btn-primary)]"
                 />
                 <span className="min-w-0">
                   <span className="block text-sm font-medium">{opt.label}</span>

@@ -32,7 +32,7 @@ export function HomePage() {
         <div className="flex items-center justify-between px-4 pt-3 md:hidden">
           <span className="font-wordmark text-lg font-extrabold">
             <span>Hayon</span>
-            <span style={{ color: '#2563EB' }}>Campus</span>
+            <span style={{ color: 'var(--color-btn-primary)' }}>Campus</span>
           </span>
           <ThemeToggle />
         </div>
@@ -58,7 +58,7 @@ export function HomePage() {
                 {active && (
                   <span
                     className="absolute bottom-0 left-1/2 h-0.5 w-16 -translate-x-1/2 rounded-full"
-                    style={{ backgroundColor: '#2563EB' }}
+                    style={{ backgroundColor: 'var(--color-btn-primary)' }}
                   />
                 )}
               </button>

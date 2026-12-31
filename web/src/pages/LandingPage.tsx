@@ -66,7 +66,7 @@ export function LandingPage() {
         {/* Value pillars */}
         <div className="mt-16 grid gap-4 sm:grid-cols-3">
           <div className="hc-card rounded-2xl p-5">
-            <ShieldCheck className="h-6 w-6" style={{ color: '#2563EB' }} aria-hidden="true" />
+            <ShieldCheck className="h-6 w-6" style={{ color: 'var(--color-btn-primary)' }} aria-hidden="true" />
             <h2 className="mt-3 text-base font-bold">SheerID Verified</h2>
             <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
               Every member verifies active student status before posting, replying, or messaging —
@@ -75,7 +75,7 @@ export function LandingPage() {
           </div>
 
           <div className="hc-card rounded-2xl p-5">
-            <Lock className="h-6 w-6" style={{ color: '#2563EB' }} aria-hidden="true" />
+            <Lock className="h-6 w-6" style={{ color: 'var(--color-btn-primary)' }} aria-hidden="true" />
             <h2 className="mt-3 text-base font-bold">Confidential Identity</h2>
             <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
               Your real name, date of birth, and university are never stored or displayed. Image
@@ -84,7 +84,7 @@ export function LandingPage() {
           </div>
 
           <div className="hc-card rounded-2xl p-5">
-            <Globe className="h-6 w-6" style={{ color: '#2563EB' }} aria-hidden="true" />
+            <Globe className="h-6 w-6" style={{ color: 'var(--color-btn-primary)' }} aria-hidden="true" />
             <h2 className="mt-3 text-base font-bold">All Colleges, All Countries</h2>
             <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
               Connect across campuses worldwide by interests, courses, and ideas — never siloed by

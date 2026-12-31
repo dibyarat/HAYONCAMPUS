@@ -20,7 +20,7 @@ export function BrandMark({ to = '/', showText = true, size = 'md' }: BrandMarkP
       {showText && (
         <span className={`font-wordmark ${textSize} font-extrabold tracking-tight leading-none`}>
           <span style={{ color: 'var(--color-text)' }}>Hayon</span>
-          <span style={{ color: '#2563EB' }}>Campus</span>
+          <span style={{ color: 'var(--color-btn-primary)' }}>Campus</span>
         </span>
       )}
     </span>

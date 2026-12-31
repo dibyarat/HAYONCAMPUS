@@ -9,7 +9,7 @@ export function NotFoundPage() {
         <BrandMark to="/" />
         <ThemeToggle />
       </div>
-      <h1 className="text-5xl font-extrabold" style={{ color: '#2563EB' }}>
+      <h1 className="text-5xl font-extrabold" style={{ color: 'var(--color-btn-primary)' }}>
         404
       </h1>
       <p className="mt-2 text-lg font-semibold">Page not found</p>

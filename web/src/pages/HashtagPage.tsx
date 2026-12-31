@@ -36,7 +36,7 @@ export function HashtagPage() {
           <ArrowLeft className="h-5 w-5" />
         </button>
         <div className="flex items-center gap-1.5">
-          <Hash className="h-5 w-5" style={{ color: '#2563EB' }} aria-hidden="true" />
+          <Hash className="h-5 w-5" style={{ color: 'var(--color-btn-primary)' }} aria-hidden="true" />
           <h1 className="text-lg font-bold">{cleanTag}</h1>
         </div>
       </header>

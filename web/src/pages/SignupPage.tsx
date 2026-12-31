@@ -117,7 +117,7 @@ export function SignupPage() {
             backgroundColor: 'var(--color-btn-primary-soft)',
           }}
         >
-          <Lock className="mt-0.5 h-4 w-4 shrink-0" style={{ color: '#2563EB' }} aria-hidden="true" />
+          <Lock className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--color-btn-primary)' }} aria-hidden="true" />
           <span>
             <strong>Privacy first:</strong> Your email, real name, and college are never shown to
             other users. Pick any pseudonymous @handle and display name.
@@ -243,7 +243,7 @@ export function SignupPage() {
                 checked={ageConfirmed}
                 onChange={(e) => setAgeConfirmed(e.target.checked)}
                 required
-                className="mt-1 accent-[#2563EB]"
+                className="mt-1 accent-[var(--color-btn-primary)]"
               />
               <span>I confirm that I am 16 years of age or older.</span>
             </label>
@@ -254,7 +254,7 @@ export function SignupPage() {
                 checked={acceptTerms}
                 onChange={(e) => setAcceptTerms(e.target.checked)}
                 required
-                className="mt-1 accent-[#2563EB]"
+                className="mt-1 accent-[var(--color-btn-primary)]"
               />
               <span>
                 I accept the{' '}

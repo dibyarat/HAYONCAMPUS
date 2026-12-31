@@ -111,7 +111,7 @@ export function VerifyStudentPage() {
       <div className="hc-card w-full max-w-lg rounded-2xl p-6 sm:p-8">
         <div
           className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full"
-          style={{ backgroundColor: 'var(--color-btn-primary-soft)', color: '#2563EB' }}
+          style={{ backgroundColor: 'var(--color-btn-primary-soft)', color: 'var(--color-btn-primary)' }}
         >
           <ShieldCheck className="h-5 w-5" aria-hidden="true" />
         </div>
@@ -129,7 +129,7 @@ export function VerifyStudentPage() {
             backgroundColor: 'var(--color-btn-primary-soft)',
           }}
         >
-          <Lock className="mt-0.5 h-4 w-4 shrink-0" style={{ color: '#2563EB' }} aria-hidden="true" />
+          <Lock className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--color-btn-primary)' }} aria-hidden="true" />
           <span>
             <strong>Your college and real name stay confidential.</strong> HayonCampus only receives
             a pass/fail status from SheerID — never your documents, real name, or university.

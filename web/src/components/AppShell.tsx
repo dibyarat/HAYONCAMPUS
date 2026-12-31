@@ -121,7 +121,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     to={item.to}
                     className="flex items-center justify-center gap-3.5 rounded-full px-3 py-2.5 text-[15px] font-medium hc-hover xl:justify-start"
                     style={({ isActive }) => ({
-                      color: isActive ? '#2563EB' : 'var(--color-text)',
+                      color: isActive ? 'var(--color-btn-primary)' : 'var(--color-text)',
                       backgroundColor: isActive ? 'var(--color-btn-primary-soft)' : undefined,
                       fontWeight: isActive ? 700 : 500,
                     })}
@@ -131,7 +131,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                       {item.badge > 0 && (
                         <span
                           className="absolute -right-2 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-bold text-white"
-                          style={{ backgroundColor: '#2563EB' }}
+                          style={{ backgroundColor: 'var(--color-btn-primary)' }}
                         >
                           {item.badge > 99 ? '99+' : item.badge}
                         </span>
@@ -295,14 +295,14 @@ export function AppShell({ children }: { children: ReactNode }) {
               aria-label={item.label}
               className="relative rounded-full p-2"
               style={({ isActive }) => ({
-                color: isActive ? '#2563EB' : 'var(--color-muted)',
+                color: isActive ? 'var(--color-btn-primary)' : 'var(--color-muted)',
               })}
             >
               <Icon className="h-5 w-5" />
               {item.badge > 0 && (
                 <span
                   className="absolute right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-bold text-white"
-                  style={{ backgroundColor: '#2563EB' }}
+                  style={{ backgroundColor: 'var(--color-btn-primary)' }}
                 >
                   {item.badge > 9 ? '9+' : item.badge}
                 </span>
