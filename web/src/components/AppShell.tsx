@@ -130,8 +130,11 @@ export function AppShell({ children }: { children: ReactNode }) {
                       <Icon className="h-5 w-5" aria-hidden="true" />
                       {item.badge > 0 && (
                         <span
-                          className="absolute -right-2 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-bold text-white"
-                          style={{ backgroundColor: 'var(--color-btn-primary)' }}
+                          className="absolute -right-2 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-bold"
+                          style={{
+                            backgroundColor: 'var(--color-btn-primary)',
+                            color: 'var(--color-btn-primary-text)',
+                          }}
                         >
                           {item.badge > 99 ? '99+' : item.badge}
                         </span>
@@ -301,8 +304,11 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Icon className="h-5 w-5" />
               {item.badge > 0 && (
                 <span
-                  className="absolute right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-bold text-white"
-                  style={{ backgroundColor: 'var(--color-btn-primary)' }}
+                  className="absolute right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-bold"
+                  style={{
+                    backgroundColor: 'var(--color-btn-primary)',
+                    color: 'var(--color-btn-primary-text)',
+                  }}
                 >
                   {item.badge > 9 ? '9+' : item.badge}
                 </span>

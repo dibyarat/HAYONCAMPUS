@@ -116,9 +116,8 @@ export function LandingPage() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="hc-landing-backdrop flex min-h-screen flex-col">
-        {/* Subtle architectural dot grid & ambient drifting hero glow */}
+        {/* Subtle neutral dot grid — no violet/neon ambient glows */}
         <div className="hc-landing-grid" aria-hidden="true" />
-        <div className="hc-landing-glow" aria-hidden="true" />
 
         {/* 1. Minimal Sticky Navbar + 2px Violet Scroll Progress Bar */}
         <header
@@ -172,14 +171,14 @@ export function LandingPage() {
             </div>
           </div>
 
-          {/* 2px Violet Gradient Scroll Progress Bar */}
+          {/* 2px Monochrome Scroll Progress Bar */}
           <motion.div
             aria-hidden="true"
             className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] origin-left"
             style={{
               scaleX,
-              background:
-                'linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-text) 65%, var(--accent-micro) 100%)',
+              backgroundColor: 'var(--text-primary)',
+              opacity: 0.75,
             }}
           />
         </header>
@@ -198,20 +197,15 @@ export function LandingPage() {
                 className="font-mono-meta inline-flex items-center gap-2 rounded-lg border px-3 py-1 text-xs font-medium"
                 style={{
                   borderColor: 'var(--border-subtle)',
-                  backgroundColor: 'var(--bg-elevated)',
-                  color: 'var(--accent-micro)',
+                  backgroundColor: 'var(--bg-surface)',
+                  color: 'var(--text-muted)',
                 }}
               >
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span
-                    className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-60"
-                    style={{ backgroundColor: 'var(--accent-micro)' }}
-                  />
-                  <span
-                    className="relative inline-flex h-2 w-2 rounded-full"
-                    style={{ backgroundColor: 'var(--accent-micro)' }}
-                  />
-                </span>
+                <span
+                  className="h-1.5 w-1.5 rounded-full"
+                  style={{ backgroundColor: 'var(--text-muted)' }}
+                  aria-hidden="true"
+                />
                 Verified students only · Worldwide
               </div>
 
@@ -292,8 +286,8 @@ export function LandingPage() {
                       className="font-mono-meta inline-flex items-center gap-2 rounded-md border px-2.5 py-1 text-[11px] font-medium"
                       style={{
                         borderColor: 'var(--border-subtle)',
-                        backgroundColor: 'var(--bg-surface)',
-                        color: 'var(--accent-micro)',
+                        backgroundColor: 'var(--bg-canvas)',
+                        color: 'var(--text-muted)',
                       }}
                     >
                       <Shield className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -305,8 +299,8 @@ export function LandingPage() {
                       onClick={() => setInspectShield((v) => !v)}
                       className="font-mono-meta inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors hc-hover"
                       style={{
-                        borderColor: inspectShield ? 'var(--accent-primary)' : 'var(--border-subtle)',
-                        color: inspectShield ? 'var(--accent-text)' : 'var(--text-muted)',
+                        borderColor: inspectShield ? 'var(--border-hover)' : 'var(--border-subtle)',
+                        color: inspectShield ? 'var(--text-primary)' : 'var(--text-muted)',
                       }}
                       aria-pressed={inspectShield}
                     >
@@ -338,8 +332,8 @@ export function LandingPage() {
                         <div
                           className="hc-shimmer-sweep font-mono-meta mb-4 space-y-2 rounded-xl border p-3.5 text-[11px]"
                           style={{
-                            borderColor: 'rgb(157 0 255 / 35%)',
-                            backgroundColor: 'var(--bg-surface)',
+                            borderColor: 'var(--border-hover)',
+                            backgroundColor: 'var(--bg-canvas)',
                           }}
                         >
                           <div className="flex flex-wrap items-center gap-2">
@@ -347,7 +341,7 @@ export function LandingPage() {
                               className="rounded border px-2 py-0.5"
                               style={{
                                 borderColor: 'var(--border-subtle)',
-                                color: 'var(--accent-micro)',
+                                color: 'var(--text-muted)',
                               }}
                             >
                               Name: Hidden
@@ -356,7 +350,7 @@ export function LandingPage() {
                               className="rounded border px-2 py-0.5"
                               style={{
                                 borderColor: 'var(--border-subtle)',
-                                color: 'var(--accent-micro)',
+                                color: 'var(--text-muted)',
                               }}
                             >
                               College: Hidden
@@ -365,7 +359,7 @@ export function LandingPage() {
                               className="rounded border px-2 py-0.5"
                               style={{
                                 borderColor: 'var(--border-subtle)',
-                                color: 'var(--accent-micro)',
+                                color: 'var(--text-muted)',
                               }}
                             >
                               EXIF: Stripped
@@ -373,14 +367,14 @@ export function LandingPage() {
                           </div>
                           <div className="grid grid-cols-2 gap-2 pt-1">
                             <div>
-                              <div className="mb-0.5 opacity-65">PUBLIC PAYLOAD</div>
-                              <div style={{ color: 'var(--accent-text)' }}>
+                              <div className="mb-0.5 opacity-60">PUBLIC PAYLOAD</div>
+                              <div style={{ color: 'var(--text-primary)' }}>
                                 handle: &quot;@quiet_compiler&quot;
                               </div>
-                              <div style={{ color: 'var(--accent-micro)' }}>verified: true</div>
+                              <div style={{ color: 'var(--text-primary)' }}>verified: true</div>
                             </div>
                             <div>
-                              <div className="mb-0.5 opacity-65">REDACTED AT SOURCE</div>
+                              <div className="mb-0.5 opacity-60">REDACTED AT SOURCE</div>
                               <div style={{ color: 'var(--text-muted)' }}>legalName: [not stored]</div>
                               <div style={{ color: 'var(--text-muted)' }}>
                                 university: [not stored]
@@ -395,8 +389,12 @@ export function LandingPage() {
                   {/* Mocked Post Card */}
                   <div className="flex gap-3">
                     <div
-                      className="font-mono-meta flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white"
-                      style={{ backgroundColor: 'var(--accent-primary)' }}
+                      className="font-mono-meta flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border text-xs font-bold"
+                      style={{
+                        backgroundColor: 'var(--accent-primary)',
+                        color: 'var(--accent-primary-text)',
+                        borderColor: 'var(--border-subtle)',
+                      }}
                       aria-hidden="true"
                     >
                       QC
@@ -685,7 +683,9 @@ export function LandingPage() {
                             aria-selected={active}
                             onClick={() => setIdentityTab(tab.id)}
                             className="relative cursor-pointer rounded-md px-2.5 py-1 font-medium transition-colors"
-                            style={{ color: active ? '#FFFFFF' : 'var(--text-muted)' }}
+                            style={{
+                              color: active ? 'var(--accent-primary-text)' : 'var(--text-muted)',
+                            }}
                           >
                             {active && (
                               <motion.span
@@ -754,18 +754,13 @@ export function LandingPage() {
                             <span style={{ color: 'var(--text-muted)' }}>verified_student</span>
                             <span
                               className="inline-flex items-center gap-1.5"
-                              style={{ color: 'var(--accent-micro)' }}
+                              style={{ color: 'var(--text-primary)' }}
                             >
-                              <span className="relative flex h-2 w-2" aria-hidden="true">
-                                <span
-                                  className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-70"
-                                  style={{ backgroundColor: 'var(--accent-micro)' }}
-                                />
-                                <span
-                                  className="relative inline-flex h-2 w-2 rounded-full"
-                                  style={{ backgroundColor: 'var(--accent-micro)' }}
-                                />
-                              </span>
+                              <span
+                                className="h-1.5 w-1.5 rounded-full"
+                                style={{ backgroundColor: 'var(--text-muted)' }}
+                                aria-hidden="true"
+                              />
                               true
                             </span>
                           </li>

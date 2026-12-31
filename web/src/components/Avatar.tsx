@@ -39,8 +39,11 @@ export function Avatar({ src, name, size = 'md', className = '' }: AvatarProps) 
   return (
     <span
       aria-hidden="true"
-      className={`${dims} inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-white select-none ${className}`}
-      style={{ backgroundColor: 'var(--color-btn-primary)' }}
+      className={`${dims} inline-flex shrink-0 items-center justify-center rounded-full font-semibold select-none ${className}`}
+      style={{
+        backgroundColor: 'var(--color-btn-primary)',
+        color: 'var(--color-btn-primary-text)',
+      }}
     >
       {getInitials(name)}
     </span>
