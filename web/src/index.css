@@ -2,7 +2,7 @@
 
 /* ========================================================
    HayonCampus Design System — Crisp & Editorial Tech
-   Crimson (#95002A / #BE123C) · Cobalt Sky (#006398) · Deep Teal (#00524B)
+   Electric Blue (#004AC6 / #2563EB) · Vibrant Pink (#B5005D) · Deep Teal (#006058)
    Space Grotesk · Instrument Sans · Space Mono
    ======================================================== */
 :root,
@@ -10,37 +10,37 @@
   color-scheme: light;
 
   /* Canonical Design System Tokens (Light) */
-  --md-primary: #95002A;
+  --md-primary: #004AC6;
   --md-on-primary: #FFFFFF;
-  --md-primary-container: #BE123C;
-  --md-on-primary-container: #FFD0D2;
-  --md-secondary: #006398;
+  --md-primary-container: #2563EB;
+  --md-on-primary-container: #EEEFFF;
+  --md-secondary: #B5005D;
   --md-on-secondary: #FFFFFF;
-  --md-secondary-container: #E7F2FF;
-  --md-on-secondary-container: #003351;
-  --md-tertiary: #00524B;
+  --md-secondary-container: #FFD9E2;
+  --md-on-secondary-container: #650031;
+  --md-tertiary: #006058;
   --md-on-tertiary: #FFFFFF;
-  --md-tertiary-container: #B3FFF4;
+  --md-tertiary-container: #B3FFF3;
   --md-on-tertiary-container: #00201D;
   --md-error: #BA1A1A;
   --md-on-error: #FFFFFF;
   --md-error-container: #FFDAD6;
   --md-on-error-container: #93000A;
 
-  --md-background: #F9F8F8;
-  --md-on-background: #1A1718;
-  --md-surface: #F9F8F8;
-  --md-surface-dim: #EAE7E8;
+  --md-background: #FAF8FF;
+  --md-on-background: #191B23;
+  --md-surface: #FAF8FF;
+  --md-surface-dim: #D9D9E5;
   --md-surface-bright: #FFFFFF;
   --md-surface-container-lowest: #FFFFFF;
-  --md-surface-container-low: #F3F1F2;
-  --md-surface-container: #ECE9EA;
-  --md-surface-container-high: #E5E1E3;
-  --md-surface-container-highest: #DDD8DA;
-  --md-on-surface: #1A1718;
-  --md-on-surface-variant: #575052;
-  --md-outline: #897F81;
-  --md-outline-variant: #DFD9DB;
+  --md-surface-container-low: #F3F3FE;
+  --md-surface-container: #EDEDF9;
+  --md-surface-container-high: #E7E7F3;
+  --md-surface-container-highest: #E1E2ED;
+  --md-on-surface: #191B23;
+  --md-on-surface-variant: #434655;
+  --md-outline: #737686;
+  --md-outline-variant: #C3C6D7;
 
   /* Semantic Aliases */
   --bg-canvas: var(--md-background);
@@ -55,7 +55,7 @@
   --accent-primary: var(--md-primary);
   --accent-primary-text: var(--md-on-primary);
   --accent-hover: var(--md-primary-container);
-  --accent-active: #7A0022;
+  --accent-active: #003A9E;
   --accent-text: var(--md-primary);
   --accent-secondary: var(--md-secondary);
   --accent-micro: var(--md-tertiary);
@@ -67,18 +67,18 @@
   --color-border: var(--border-subtle);
   --color-surface-hover: var(--md-surface-container-low);
   --color-input-bg: var(--md-surface-container-lowest);
-  --glass-surface: rgb(249 248 248 / 92%);
+  --glass-surface: rgb(250 248 255 / 92%);
   --card-shadow: none;
-  --spot-color: rgb(149 0 42 / 4%);
+  --spot-color: rgb(0 74 198 / 5%);
 
   --color-btn-primary: var(--md-primary);
   --color-btn-primary-text: var(--md-on-primary);
   --color-btn-primary-hover: var(--md-primary-container);
-  --color-btn-primary-active: #7A0022;
-  --color-btn-primary-soft: rgb(149 0 42 / 9%);
+  --color-btn-primary-active: #003A9E;
+  --color-btn-primary-soft: rgb(0 74 198 / 9%);
   --color-accent-micro: var(--md-tertiary);
   --color-accent-micro-soft: var(--md-tertiary-container);
-  --color-link: var(--md-secondary);
+  --color-link: var(--md-primary);
 
   --color-danger: var(--md-error);
   --color-danger-hover: var(--md-on-error-container);
@@ -98,37 +98,37 @@
   color-scheme: dark;
 
   /* Canonical Design System Tokens (Dark) */
-  --md-primary: #FFB2B7;
-  --md-on-primary: #67001B;
-  --md-primary-container: #BE123C;
-  --md-on-primary-container: #FFD0D2;
-  --md-secondary: #93CCFF;
-  --md-on-secondary: #003351;
-  --md-secondary-container: #004B73;
-  --md-on-secondary-container: #CCE5FF;
-  --md-tertiary: #82D5CA;
+  --md-primary: #B4C5FF;
+  --md-on-primary: #002A78;
+  --md-primary-container: #2563EB;
+  --md-on-primary-container: #EEEFFF;
+  --md-secondary: #FFB1C7;
+  --md-on-secondary: #650031;
+  --md-secondary-container: #BE0062;
+  --md-on-secondary-container: #FFD0DC;
+  --md-tertiary: #6BD8CB;
   --md-on-tertiary: #003732;
-  --md-tertiary-container: #005049;
-  --md-on-tertiary-container: #B3FFF4;
+  --md-tertiary-container: #007B71;
+  --md-on-tertiary-container: #B3FFF3;
   --md-error: #FFB4AB;
   --md-on-error: #690005;
   --md-error-container: #93000A;
   --md-on-error-container: #FFDAD6;
 
-  --md-background: #141213;
-  --md-on-background: #F3F1F2;
-  --md-surface: #141213;
-  --md-surface-dim: #141213;
-  --md-surface-bright: #383335;
-  --md-surface-container-lowest: #0E0C0D;
-  --md-surface-container-low: #1D1A1B;
-  --md-surface-container: #242021;
-  --md-surface-container-high: #2E292B;
-  --md-surface-container-highest: #393335;
-  --md-on-surface: #F3F1F2;
-  --md-on-surface-variant: #C9C0C2;
-  --md-outline: #948A8C;
-  --md-outline-variant: #393335;
+  --md-background: #11131B;
+  --md-on-background: #E1E2ED;
+  --md-surface: #11131B;
+  --md-surface-dim: #11131B;
+  --md-surface-bright: #373942;
+  --md-surface-container-lowest: #0C0E16;
+  --md-surface-container-low: #191B23;
+  --md-surface-container: #1D1F27;
+  --md-surface-container-high: #282A32;
+  --md-surface-container-highest: #32343D;
+  --md-on-surface: #E1E2ED;
+  --md-on-surface-variant: #C3C6D7;
+  --md-outline: #8D90A0;
+  --md-outline-variant: #434655;
 
   /* Semantic Aliases */
   --bg-canvas: var(--md-background);
@@ -142,8 +142,8 @@
 
   --accent-primary: var(--md-primary);
   --accent-primary-text: var(--md-on-primary);
-  --accent-hover: #FFD0D2;
-  --accent-active: #F5989F;
+  --accent-hover: #CEDBFF;
+  --accent-active: #99B2FF;
   --accent-text: var(--md-primary);
   --accent-secondary: var(--md-secondary);
   --accent-micro: var(--md-tertiary);
@@ -155,18 +155,18 @@
   --color-border: var(--border-subtle);
   --color-surface-hover: var(--md-surface-container-high);
   --color-input-bg: var(--md-surface-container);
-  --glass-surface: rgb(20 18 19 / 92%);
+  --glass-surface: rgb(17 19 27 / 92%);
   --card-shadow: none;
-  --spot-color: rgb(255 178 183 / 5%);
+  --spot-color: rgb(180 197 255 / 6%);
 
   --color-btn-primary: var(--md-primary);
   --color-btn-primary-text: var(--md-on-primary);
-  --color-btn-primary-hover: #FFD0D2;
-  --color-btn-primary-active: #F5989F;
-  --color-btn-primary-soft: rgb(255 178 183 / 12%);
+  --color-btn-primary-hover: #CEDBFF;
+  --color-btn-primary-active: #99B2FF;
+  --color-btn-primary-soft: rgb(180 197 255 / 12%);
   --color-accent-micro: var(--md-tertiary);
   --color-accent-micro-soft: var(--md-tertiary-container);
-  --color-link: var(--md-secondary);
+  --color-link: var(--md-primary);
 
   --color-danger: var(--md-error);
   --color-danger-hover: var(--md-on-error-container);
@@ -181,37 +181,37 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 
-    --md-primary: #FFB2B7;
-    --md-on-primary: #67001B;
-    --md-primary-container: #BE123C;
-    --md-on-primary-container: #FFD0D2;
-    --md-secondary: #93CCFF;
-    --md-on-secondary: #003351;
-    --md-secondary-container: #004B73;
-    --md-on-secondary-container: #CCE5FF;
-    --md-tertiary: #82D5CA;
+    --md-primary: #B4C5FF;
+    --md-on-primary: #002A78;
+    --md-primary-container: #2563EB;
+    --md-on-primary-container: #EEEFFF;
+    --md-secondary: #FFB1C7;
+    --md-on-secondary: #650031;
+    --md-secondary-container: #BE0062;
+    --md-on-secondary-container: #FFD0DC;
+    --md-tertiary: #6BD8CB;
     --md-on-tertiary: #003732;
-    --md-tertiary-container: #005049;
-    --md-on-tertiary-container: #B3FFF4;
+    --md-tertiary-container: #007B71;
+    --md-on-tertiary-container: #B3FFF3;
     --md-error: #FFB4AB;
     --md-on-error: #690005;
     --md-error-container: #93000A;
     --md-on-error-container: #FFDAD6;
 
-    --md-background: #141213;
-    --md-on-background: #F3F1F2;
-    --md-surface: #141213;
-    --md-surface-dim: #141213;
-    --md-surface-bright: #383335;
-    --md-surface-container-lowest: #0E0C0D;
-    --md-surface-container-low: #1D1A1B;
-    --md-surface-container: #242021;
-    --md-surface-container-high: #2E292B;
-    --md-surface-container-highest: #393335;
-    --md-on-surface: #F3F1F2;
-    --md-on-surface-variant: #C9C0C2;
-    --md-outline: #948A8C;
-    --md-outline-variant: #393335;
+    --md-background: #11131B;
+    --md-on-background: #E1E2ED;
+    --md-surface: #11131B;
+    --md-surface-dim: #11131B;
+    --md-surface-bright: #373942;
+    --md-surface-container-lowest: #0C0E16;
+    --md-surface-container-low: #191B23;
+    --md-surface-container: #1D1F27;
+    --md-surface-container-high: #282A32;
+    --md-surface-container-highest: #32343D;
+    --md-on-surface: #E1E2ED;
+    --md-on-surface-variant: #C3C6D7;
+    --md-outline: #8D90A0;
+    --md-outline-variant: #434655;
 
     --bg-canvas: var(--md-background);
     --bg-surface: var(--md-surface-container-low);
@@ -224,8 +224,8 @@
 
     --accent-primary: var(--md-primary);
     --accent-primary-text: var(--md-on-primary);
-    --accent-hover: #FFD0D2;
-    --accent-active: #F5989F;
+    --accent-hover: #CEDBFF;
+    --accent-active: #99B2FF;
     --accent-text: var(--md-primary);
     --accent-secondary: var(--md-secondary);
     --accent-micro: var(--md-tertiary);
@@ -237,18 +237,18 @@
     --color-border: var(--border-subtle);
     --color-surface-hover: var(--md-surface-container-high);
     --color-input-bg: var(--md-surface-container);
-    --glass-surface: rgb(20 18 19 / 92%);
+    --glass-surface: rgb(17 19 27 / 92%);
     --card-shadow: none;
-    --spot-color: rgb(255 178 183 / 5%);
+    --spot-color: rgb(180 197 255 / 6%);
 
     --color-btn-primary: var(--md-primary);
     --color-btn-primary-text: var(--md-on-primary);
-    --color-btn-primary-hover: #FFD0D2;
-    --color-btn-primary-active: #F5989F;
-    --color-btn-primary-soft: rgb(255 178 183 / 12%);
+    --color-btn-primary-hover: #CEDBFF;
+    --color-btn-primary-active: #99B2FF;
+    --color-btn-primary-soft: rgb(180 197 255 / 12%);
     --color-accent-micro: var(--md-tertiary);
     --color-accent-micro-soft: var(--md-tertiary-container);
-    --color-link: var(--md-secondary);
+    --color-link: var(--md-primary);
 
     --color-danger: var(--md-error);
     --color-danger-hover: var(--md-on-error-container);
