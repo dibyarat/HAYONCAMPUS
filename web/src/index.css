@@ -363,11 +363,147 @@ textarea::placeholder {
   position: absolute;
   top: -120px;
   left: 50%;
-  transform: translateX(-50%);
   width: min(920px, 95vw);
   height: 460px;
   background: radial-gradient(ellipse at center, rgb(157 0 255 / 16%) 0%, rgb(157 0 255 / 5%) 42%, transparent 72%);
   filter: blur(28px);
+  animation: hcGlowDrift 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes hcGlowDrift {
+  0% {
+    transform: translate3d(-53%, 0, 0) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(-47%, 18px, 0) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-51%, -8px, 0) scale(0.98);
+    opacity: 0.85;
+  }
+}
+
+@keyframes hcShimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.hc-shimmer-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.hc-shimmer-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgb(194 102 255 / 18%) 48%,
+    rgb(0 229 160 / 16%) 55%,
+    transparent 80%
+  );
+  animation: hcShimmer 1.15s cubic-bezier(0.25, 0.8, 0.25, 1) 1 forwards;
+  pointer-events: none;
+}
+
+@keyframes hcMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes hcMarqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hc-marquee-mask {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.hc-marquee-track-left {
+  display: flex;
+  width: max-content;
+  gap: 0.5rem;
+  animation: hcMarqueeLeft 28s linear infinite;
+  will-change: transform;
+}
+
+.hc-marquee-track-right {
+  display: flex;
+  width: max-content;
+  gap: 0.5rem;
+  animation: hcMarqueeRight 32s linear infinite;
+  will-change: transform;
+}
+
+.hc-marquee-group:hover .hc-marquee-track-left,
+.hc-marquee-group:hover .hc-marquee-track-right {
+  animation-play-state: paused;
+}
+
+.hc-topic-pill {
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.hc-topic-pill:hover {
+  border-color: rgb(194 102 255 / 55%);
+  transform: translateY(-1px);
+}
+
+@keyframes hcOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hc-orbit-spin {
+  animation: hcOrbitSpin 48s linear infinite;
+  will-change: transform;
+}
+
+.hc-spotlight-card {
+  position: relative;
+}
+
+.hc-spotlight-card::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: var(--spot-opacity, 0);
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgb(157 0 255 / 14%),
+    rgb(0 229 160 / 5%) 42%,
+    transparent 70%
+  );
 }
 
 .hc-bento {
