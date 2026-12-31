@@ -1,0 +1,80 @@
+# Render Blueprint for HayonCampus Community Backend (Rust Axum + PostgreSQL)
+# Deploy from Render Dashboard -> New -> Blueprint -> select dibyarat/HAYONCAMPUS (branch: community-app).
+
+databases:
+  - name: hayoncampus-db
+    databaseName: hayoncampus
+    user: hayon
+    plan: free
+
+services:
+  - type: web
+    name: hayoncampus-api
+    runtime: docker
+    branch: community-app
+    rootDir: server
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hayoncampus-db
+          property: connectionString
+      - key: PUBLIC_WEB_URL
+        value: https://hayoncampus.in
+      - key: ALLOWED_ORIGINS
+        value: https://hayoncampus.in,https://www.hayoncampus.in
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_DOMAIN
+        value: .hayoncampus.in
+      - key: TRUST_PROXY
+        value: "true"
+      - key: RUST_LOG
+        value: info,hayoncampus_server=info,sqlx=warn
+
+      # Required secrets — generate two distinct 32-byte base64 keys
+      - key: DATA_ENCRYPTION_KEY
+        sync: false
+      - key: BLIND_INDEX_KEY
+        sync: false
+      - key: ADMIN_EMAILS
+        sync: false
+
+      # Student verification: switch to "sheerid" + fill Program ID & Access Token when ready
+      - key: SHEERID_MODE
+        value: mock
+      - key: SHEERID_PROGRAM_ID
+        sync: false
+      - key: SHEERID_ACCESS_TOKEN
+        sync: false
+      - key: STUDENT_VERIFICATION_TTL_DAYS
+        value: "365"
+
+      # Email: switch to "resend" + fill RESEND_API_KEY when ready
+      - key: MAIL_MODE
+        value: console
+      - key: RESEND_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        value: HayonCampus <no-reply@hayoncampus.in>
+
+      # Media storage: switch to "s3" with Cloudflare R2 credentials for persistent image storage
+      - key: STORAGE_MODE
+        value: local
+      - key: STORAGE_LOCAL_DIR
+        value: /app/data/media
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_REGION
+        value: auto
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
