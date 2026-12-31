@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+# Root .gitignore ignores *.env.*; keep the example file tracked.
+!.env.example
