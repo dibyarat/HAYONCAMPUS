@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { ArrowRight, Eye, EyeOff, Loader2 } from 'lucide-react'
 import { useQueryClient } from '@tanstack/react-query'
-import { BrandMark } from '../components/BrandMark.tsx'
-import { ThemeToggle } from '../components/ThemeToggle.tsx'
+import { AuthShell } from '../components/AuthShell.tsx'
 import { api, getErrorMessage } from '../lib/api.ts'
 import { getGateRouteForUser } from '../lib/auth.ts'
 import { queryKeys } from '../lib/queryKeys.ts'
@@ -12,6 +12,7 @@ export function LoginPage() {
   const queryClient = useQueryClient()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
 
@@ -31,85 +32,103 @@ export function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-4 py-10">
-      <div className="mb-6 flex w-full max-w-md items-center justify-between">
-        <BrandMark to="/" />
-        <ThemeToggle />
-      </div>
+    <AuthShell
+      title="Welcome back to the student conversation."
+      subtitle="Sign in with your private email. Your sessions use HttpOnly secure cookies and your email is never exposed publicly."
+    >
+      <h1 className="font-display text-2xl font-bold tracking-[-0.25px]">Log in to HayonCampus</h1>
+      <p className="mt-1.5 text-sm" style={{ color: 'var(--text-muted)' }}>
+        Enter your account credentials to continue.
+      </p>
 
-      <div className="hc-card w-full max-w-md rounded-2xl p-6 sm:p-8">
-        <h1 className="text-2xl font-bold">Log in to HayonCampus</h1>
-        <p className="mt-1 text-sm" style={{ color: 'var(--color-muted)' }}>
-          Welcome back. Your email is private and never shown publicly.
-        </p>
+      {error && (
+        <div
+          role="alert"
+          className="mt-4 rounded-xl border px-3.5 py-2.5 text-sm font-medium"
+          style={{
+            borderColor: 'var(--color-danger)',
+            backgroundColor: 'var(--color-danger-soft)',
+            color: 'var(--md-on-error-container)',
+          }}
+        >
+          {error}
+        </div>
+      )}
 
-        {error && (
-          <div
-            role="alert"
-            className="mt-4 rounded-xl border px-3.5 py-2.5 text-sm"
-            style={{
-              borderColor: 'var(--color-danger)',
-              backgroundColor: 'var(--color-danger-soft)',
-              color: 'var(--color-danger)',
-            }}
-          >
-            {error}
-          </div>
-        )}
+      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <div>
+          <label htmlFor="login-email" className="mb-1.5 block text-sm font-semibold">
+            Email
+          </label>
+          <input
+            id="login-email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="hc-input"
+            placeholder="you@example.com"
+          />
+        </div>
 
-        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-          <div>
-            <label htmlFor="login-email" className="mb-1 block text-sm font-medium">
-              Email
+        <div>
+          <div className="mb-1.5 flex items-center justify-between">
+            <label htmlFor="login-password" className="text-sm font-semibold">
+              Password
             </label>
-            <input
-              id="login-email"
-              type="email"
-              autoComplete="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="hc-input"
-              placeholder="you@example.com"
-            />
+            <Link
+              to="/forgot-password"
+              className="text-xs font-semibold hover:underline"
+              style={{ color: 'var(--md-primary)' }}
+            >
+              Forgot password?
+            </Link>
           </div>
-
-          <div>
-            <div className="mb-1 flex items-center justify-between">
-              <label htmlFor="login-password" className="text-sm font-medium">
-                Password
-              </label>
-              <Link
-                to="/forgot-password"
-                className="text-xs font-medium hover:underline"
-                style={{ color: 'var(--color-link)' }}
-              >
-                Forgot password?
-              </Link>
-            </div>
+          <div className="relative">
             <input
               id="login-password"
-              type="password"
+              type={showPassword ? 'text' : 'password'}
               autoComplete="current-password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="hc-input"
+              className="hc-input pr-11"
+              placeholder="Enter your password"
             />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-1.5 hc-hover"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
           </div>
+        </div>
 
-          <button type="submit" disabled={submitting} className="hc-btn-primary w-full py-2.5 text-sm">
-            {submitting ? 'Logging in...' : 'Log in'}
-          </button>
-        </form>
+        <button type="submit" disabled={submitting} className="hc-btn-primary mt-2 w-full py-2.5 text-sm">
+          {submitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              Logging in...
+            </>
+          ) : (
+            <>
+              Log in
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </>
+          )}
+        </button>
+      </form>
 
-        <p className="mt-6 text-center text-sm" style={{ color: 'var(--color-muted)' }}>
-          New to HayonCampus?{' '}
-          <Link to="/signup" className="font-semibold hover:underline" style={{ color: 'var(--color-link)' }}>
-            Create an account
-          </Link>
-        </p>
-      </div>
-    </div>
+      <p className="mt-6 text-center text-sm" style={{ color: 'var(--text-muted)' }}>
+        New to HayonCampus?{' '}
+        <Link to="/signup" className="font-semibold hover:underline" style={{ color: 'var(--md-primary)' }}>
+          Create a student account
+        </Link>
+      </p>
+    </AuthShell>
   )
 }

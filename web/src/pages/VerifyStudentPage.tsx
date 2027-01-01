@@ -1,45 +1,49 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ExternalLink, Lock, RefreshCw, ShieldCheck } from 'lucide-react'
+import { ExternalLink, Loader2, RefreshCw, ShieldCheck } from 'lucide-react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { BrandMark } from '../components/BrandMark.tsx'
-import { ThemeToggle } from '../components/ThemeToggle.tsx'
+import { AuthShell } from '../components/AuthShell.tsx'
 import { api, getErrorMessage } from '../lib/api.ts'
 import { queryKeys } from '../lib/queryKeys.ts'
 import { useToast } from '../lib/toastContext.ts'
 import type { VerificationStatus } from '../types.ts'
 
-function statusCopy(status: VerificationStatus): { label: string; detail: string; color: string } {
+function statusCopy(status: VerificationStatus): { label: string; detail: string; bg: string; fg: string } {
   switch (status) {
     case 'pending':
       return {
-        label: 'Verification pending',
-        detail: 'SheerID is reviewing your student status. Click "Check again" in a moment.',
-        color: 'var(--color-warning)',
+        label: 'Pending review',
+        detail: 'SheerID is confirming your student status. Click "Check again" in a moment.',
+        bg: 'var(--color-warning-soft)',
+        fg: 'var(--color-warning)',
       }
     case 'rejected':
       return {
-        label: 'Verification not approved',
-        detail: 'We could not confirm student eligibility. You can try starting verification again.',
-        color: 'var(--color-danger)',
+        label: 'Not approved',
+        detail: 'We could not confirm active student eligibility. You can retry verification below.',
+        bg: 'var(--md-secondary-container)',
+        fg: 'var(--md-on-secondary-container)',
       }
     case 'error':
       return {
-        label: 'Verification error',
+        label: 'Provider error',
         detail: 'Something went wrong with the verification provider. Please try again.',
-        color: 'var(--color-danger)',
+        bg: 'var(--color-danger-soft)',
+        fg: 'var(--md-on-error-container)',
       }
     case 'success':
       return {
         label: 'Verified student',
-        detail: 'Your student status is confirmed!',
-        color: 'var(--color-success)',
+        detail: 'Your active student status is confirmed!',
+        bg: 'var(--md-tertiary-container)',
+        fg: 'var(--md-on-tertiary-container)',
       }
     default:
       return {
-        label: 'Not verified yet',
-        detail: 'Complete a quick one-time student check with SheerID to enter HayonCampus.',
-        color: 'var(--color-muted)',
+        label: 'Ready to verify',
+        detail: 'Complete a one-time SheerID enrollment check to unlock posting, replies, and DMs.',
+        bg: 'var(--bg-nested)',
+        fg: 'var(--text-muted)',
       }
   }
 }
@@ -102,89 +106,86 @@ export function VerifyStudentPage() {
   const info = statusCopy(status)
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-4 py-10">
-      <div className="mb-6 flex w-full max-w-lg items-center justify-between">
-        <BrandMark to="/" />
-        <ThemeToggle />
+    <AuthShell
+      step={3}
+      title="One-time SheerID student check."
+      subtitle="SheerID confirms active college enrollment across all countries. HayonCampus receives only a pass/fail result — never your documents or school."
+    >
+      <div
+        className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full"
+        style={{
+          backgroundColor: 'var(--md-tertiary-container)',
+          color: 'var(--md-on-tertiary-container)',
+        }}
+      >
+        <ShieldCheck className="h-5 w-5" aria-hidden="true" />
       </div>
 
-      <div className="hc-card w-full max-w-lg rounded-2xl p-6 sm:p-8">
-        <div
-          className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full"
-          style={{ backgroundColor: 'var(--color-btn-primary-soft)', color: 'var(--color-btn-primary)' }}
-        >
-          <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-        </div>
+      <h1 className="font-display text-2xl font-bold tracking-[-0.25px]">Verify your student status</h1>
+      <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+        Finish this quick check to unlock the global feed, replies, and direct messages.
+      </p>
 
-        <h1 className="text-2xl font-bold">Verify your student status</h1>
-        <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
-          HayonCampus is strictly for verified college and university students worldwide. We partner
-          with <strong>SheerID</strong> to confirm enrollment.
-        </p>
-
-        <div
-          className="mt-4 flex items-start gap-2.5 rounded-xl border p-3.5 text-xs leading-relaxed"
-          style={{
-            borderColor: 'var(--color-border)',
-            backgroundColor: 'var(--color-btn-primary-soft)',
-          }}
-        >
-          <Lock className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--color-btn-primary)' }} aria-hidden="true" />
-          <span>
-            <strong>Your college and real name stay confidential.</strong> HayonCampus only receives
-            a pass/fail status from SheerID — never your documents, real name, or university.
+      <div className="hc-nested-tile mt-5 p-4">
+        <div className="flex items-center justify-between gap-2">
+          <span
+            className="font-mono-meta text-[11px] font-bold uppercase tracking-wider"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            Verification status
+          </span>
+          <span
+            className="font-mono-meta rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+            style={{ backgroundColor: info.bg, color: info.fg }}
+          >
+            {info.label}
           </span>
         </div>
-
-        <div
-          className="mt-4 rounded-xl border p-4"
-          style={{ borderColor: 'var(--color-border)' }}
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--color-muted)' }}>
-              Status
-            </span>
-            <span className="text-xs font-bold" style={{ color: info.color }}>
-              {info.label}
-            </span>
-          </div>
-          <p className="mt-1.5 text-sm" style={{ color: 'var(--color-muted)' }}>
-            {info.detail}
-          </p>
-        </div>
-
-        <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
-          <button
-            type="button"
-            onClick={handleStart}
-            disabled={starting}
-            className="hc-btn-primary flex-1 py-2.5 text-sm"
-          >
-            {starting ? 'Redirecting...' : 'Verify with SheerID'}
-            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={handleRefresh}
-            disabled={refreshing}
-            className="hc-btn-secondary py-2.5 text-sm"
-          >
-            <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
-            Check again
-          </button>
-        </div>
-
-        <div className="mt-6 text-right text-xs">
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="hover:underline"
-            style={{ color: 'var(--color-muted)' }}
-          >
-            Log out
-          </button>
-        </div>
+        <p className="mt-2 text-sm" style={{ color: 'var(--text-muted)' }}>
+          {info.detail}
+        </p>
       </div>
-    </div>
+
+      <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+        <button
+          type="button"
+          onClick={handleStart}
+          disabled={starting}
+          className="hc-btn-primary flex-1 py-2.5 text-sm"
+        >
+          {starting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              Redirecting...
+            </>
+          ) : (
+            <>
+              Verify with SheerID
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            </>
+          )}
+        </button>
+        <button
+          type="button"
+          onClick={handleRefresh}
+          disabled={refreshing}
+          className="hc-btn-secondary py-2.5 text-sm"
+        >
+          <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
+          Check again
+        </button>
+      </div>
+
+      <div className="mt-6 text-right text-xs">
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="cursor-pointer hover:underline"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          Log out
+        </button>
+      </div>
+    </AuthShell>
   )
 }

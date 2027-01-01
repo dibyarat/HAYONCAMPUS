@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { BrandMark } from '../components/BrandMark.tsx'
-import { ThemeToggle } from '../components/ThemeToggle.tsx'
+import { ArrowRight, KeyRound, Loader2 } from 'lucide-react'
+import { AuthShell } from '../components/AuthShell.tsx'
 import { api, getErrorMessage } from '../lib/api.ts'
 
 export function ForgotPasswordPage() {
@@ -25,80 +25,95 @@ export function ForgotPasswordPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-4 py-10">
-      <div className="mb-6 flex w-full max-w-md items-center justify-between">
-        <BrandMark to="/" />
-        <ThemeToggle />
+    <AuthShell
+      title="Recover your account safely."
+      subtitle="We’ll send a one-time 6-digit reset code to your encrypted email without revealing whether an account exists."
+    >
+      <div
+        className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full"
+        style={{
+          backgroundColor: 'var(--color-btn-primary-soft)',
+          color: 'var(--md-primary)',
+        }}
+      >
+        <KeyRound className="h-5 w-5" aria-hidden="true" />
       </div>
 
-      <div className="hc-card w-full max-w-md rounded-2xl p-6 sm:p-8">
-        <h1 className="text-2xl font-bold">Reset your password</h1>
-        <p className="mt-1 text-sm" style={{ color: 'var(--color-muted)' }}>
-          Enter the email linked to your account. If an account exists, we’ll send a reset code.
-        </p>
+      <h1 className="font-display text-2xl font-bold tracking-[-0.25px]">Reset your password</h1>
+      <p className="mt-1.5 text-sm" style={{ color: 'var(--text-muted)' }}>
+        Enter the email linked to your account to receive a 6-digit reset code.
+      </p>
 
-        {error && (
+      {error && (
+        <div
+          role="alert"
+          className="mt-4 rounded-xl border px-3.5 py-2.5 text-sm font-medium"
+          style={{
+            borderColor: 'var(--color-danger)',
+            backgroundColor: 'var(--color-danger-soft)',
+            color: 'var(--md-on-error-container)',
+          }}
+        >
+          {error}
+        </div>
+      )}
+
+      {sent ? (
+        <div className="mt-6 space-y-4">
           <div
-            role="alert"
-            className="mt-4 rounded-xl border px-3.5 py-2.5 text-sm"
+            className="rounded-xl p-4 text-sm"
             style={{
-              borderColor: 'var(--color-danger)',
-              backgroundColor: 'var(--color-danger-soft)',
-              color: 'var(--color-danger)',
+              backgroundColor: 'var(--md-tertiary-container)',
+              color: 'var(--md-on-tertiary-container)',
             }}
           >
-            {error}
+            If an account matches <strong className="font-mono-meta">{email}</strong>, a 6-digit
+            reset code has been sent.
           </div>
-        )}
-
-        {sent ? (
-          <div className="mt-5 space-y-4">
-            <div
-              className="rounded-xl border p-3.5 text-sm"
-              style={{
-                borderColor: 'var(--color-success)',
-                backgroundColor: 'var(--color-success-soft)',
-              }}
-            >
-              If an account matches <strong>{email}</strong>, a 6-digit reset code has been sent.
-            </div>
-            <Link
-              to={`/reset-password?email=${encodeURIComponent(email.trim())}`}
-              className="hc-btn-primary w-full py-2.5 text-sm"
-            >
-              Enter reset code
-            </Link>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-            <div>
-              <label htmlFor="forgot-email" className="mb-1 block text-sm font-medium">
-                Email
-              </label>
-              <input
-                id="forgot-email"
-                type="email"
-                autoComplete="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="hc-input"
-                placeholder="you@example.com"
-              />
-            </div>
-
-            <button type="submit" disabled={submitting} className="hc-btn-primary w-full py-2.5 text-sm">
-              {submitting ? 'Sending...' : 'Send reset code'}
-            </button>
-          </form>
-        )}
-
-        <p className="mt-6 text-center text-sm" style={{ color: 'var(--color-muted)' }}>
-          <Link to="/login" className="font-semibold hover:underline" style={{ color: 'var(--color-link)' }}>
-            Back to log in
+          <Link
+            to={`/reset-password?email=${encodeURIComponent(email.trim())}`}
+            className="hc-btn-primary w-full py-2.5 text-sm"
+          >
+            Enter reset code
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-        </p>
-      </div>
-    </div>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <div>
+            <label htmlFor="forgot-email" className="mb-1.5 block text-sm font-semibold">
+              Email
+            </label>
+            <input
+              id="forgot-email"
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="hc-input"
+              placeholder="you@example.com"
+            />
+          </div>
+
+          <button type="submit" disabled={submitting} className="hc-btn-primary w-full py-2.5 text-sm">
+            {submitting ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                Sending...
+              </>
+            ) : (
+              'Send reset code'
+            )}
+          </button>
+        </form>
+      )}
+
+      <p className="mt-6 text-center text-sm" style={{ color: 'var(--text-muted)' }}>
+        <Link to="/login" className="font-semibold hover:underline" style={{ color: 'var(--md-primary)' }}>
+          Back to log in
+        </Link>
+      </p>
+    </AuthShell>
   )
 }

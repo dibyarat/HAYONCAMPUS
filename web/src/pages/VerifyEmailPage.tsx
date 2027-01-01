@@ -1,9 +1,9 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { MailCheck } from 'lucide-react'
+import { ArrowRight, Loader2, MailCheck } from 'lucide-react'
 import { useQueryClient } from '@tanstack/react-query'
-import { BrandMark } from '../components/BrandMark.tsx'
-import { ThemeToggle } from '../components/ThemeToggle.tsx'
+import { AuthShell } from '../components/AuthShell.tsx'
+import { OtpInput } from '../components/OtpInput.tsx'
 import { api, getErrorMessage } from '../lib/api.ts'
 import { getGateRouteForUser, useMe } from '../lib/auth.ts'
 import { queryKeys } from '../lib/queryKeys.ts'
@@ -19,9 +19,19 @@ export function VerifyEmailPage() {
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [resending, setResending] = useState(false)
+  const [cooldown, setCooldown] = useState(0)
+
+  useEffect(() => {
+    if (cooldown <= 0) return
+    const timer = window.setInterval(() => {
+      setCooldown((c) => (c <= 1 ? 0 : c - 1))
+    }, 1000)
+    return () => window.clearInterval(timer)
+  }, [cooldown])
 
   const handleVerify = async (e: FormEvent) => {
     e.preventDefault()
+    if (code.length < 6) return
     setError(null)
     setSubmitting(true)
     try {
@@ -37,10 +47,12 @@ export function VerifyEmailPage() {
   }
 
   const handleResend = async () => {
+    if (cooldown > 0) return
     setResending(true)
     try {
       await api.resendEmail()
-      toast.success('A new 6-digit code has been sent to your email.')
+      setCooldown(60)
+      toast.success('A new 6-digit code has been sent.')
     } catch (err) {
       toast.error(getErrorMessage(err, 'Could not resend code.'))
     } finally {
@@ -58,87 +70,88 @@ export function VerifyEmailPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-4 py-10">
-      <div className="mb-6 flex w-full max-w-md items-center justify-between">
-        <BrandMark to="/" />
-        <ThemeToggle />
+    <AuthShell
+      step={2}
+      title="Confirm your private email."
+      subtitle="We verify your email once so you can recover your account safely. It is never displayed to any other student."
+    >
+      <div
+        className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full"
+        style={{
+          backgroundColor: 'var(--color-btn-primary-soft)',
+          color: 'var(--md-primary)',
+        }}
+      >
+        <MailCheck className="h-5 w-5" aria-hidden="true" />
       </div>
 
-      <div className="hc-card w-full max-w-md rounded-2xl p-6 sm:p-8">
+      <h1 className="font-display text-2xl font-bold tracking-[-0.25px]">Check your inbox</h1>
+      <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+        Enter the 6-digit verification code sent to{' '}
+        <strong className="font-mono-meta" style={{ color: 'var(--text-primary)' }}>
+          {me?.email}
+        </strong>
+        . You can paste the full code directly.
+      </p>
+
+      {error && (
         <div
-          className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full"
-          style={{ backgroundColor: 'var(--color-btn-primary-soft)', color: 'var(--color-btn-primary)' }}
+          role="alert"
+          className="mt-4 rounded-xl border px-3.5 py-2.5 text-sm font-medium"
+          style={{
+            borderColor: 'var(--color-danger)',
+            backgroundColor: 'var(--color-danger-soft)',
+            color: 'var(--md-on-error-container)',
+          }}
         >
-          <MailCheck className="h-5 w-5" aria-hidden="true" />
+          {error}
         </div>
-        <h1 className="text-2xl font-bold">Verify your email</h1>
-        <p className="mt-1.5 text-sm" style={{ color: 'var(--color-muted)' }}>
-          We sent a 6-digit verification code to{' '}
-          <strong style={{ color: 'var(--color-text)' }}>{me?.email}</strong>.
-        </p>
+      )}
 
-        {error && (
-          <div
-            role="alert"
-            className="mt-4 rounded-xl border px-3.5 py-2.5 text-sm"
-            style={{
-              borderColor: 'var(--color-danger)',
-              backgroundColor: 'var(--color-danger-soft)',
-              color: 'var(--color-danger)',
-            }}
-          >
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleVerify} className="mt-5 space-y-4">
-          <div>
-            <label htmlFor="verify-email-code" className="mb-1 block text-sm font-medium">
-              6-digit code
-            </label>
-            <input
-              id="verify-email-code"
-              type="text"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              maxLength={6}
-              required
-              value={code}
-              onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-              className="hc-input text-center text-lg font-semibold tracking-[0.35em]"
-              placeholder="000000"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={submitting || code.length < 6}
-            className="hc-btn-primary w-full py-2.5 text-sm"
-          >
-            {submitting ? 'Verifying...' : 'Verify email'}
-          </button>
-        </form>
-
-        <div className="mt-5 flex items-center justify-between text-xs">
-          <button
-            type="button"
-            onClick={handleResend}
-            disabled={resending}
-            className="font-semibold hover:underline disabled:opacity-50"
-            style={{ color: 'var(--color-link)' }}
-          >
-            {resending ? 'Sending...' : 'Resend code'}
-          </button>
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="hover:underline"
-            style={{ color: 'var(--color-muted)' }}
-          >
-            Log out
-          </button>
+      <form onSubmit={handleVerify} className="mt-6 space-y-5">
+        <div>
+          <span className="mb-2 block text-sm font-semibold">6-digit code</span>
+          <OtpInput value={code} onChange={setCode} disabled={submitting} idPrefix="verify-email" />
         </div>
+
+        <button
+          type="submit"
+          disabled={submitting || code.length < 6}
+          className="hc-btn-primary w-full py-2.5 text-sm"
+        >
+          {submitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              Verifying...
+            </>
+          ) : (
+            <>
+              Verify &amp; continue
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </>
+          )}
+        </button>
+      </form>
+
+      <div className="mt-6 flex items-center justify-between text-xs">
+        <button
+          type="button"
+          onClick={handleResend}
+          disabled={resending || cooldown > 0}
+          className="font-mono-meta cursor-pointer font-bold hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+          style={{ color: 'var(--md-primary)' }}
+        >
+          {resending ? 'Sending...' : cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend code'}
+        </button>
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="cursor-pointer hover:underline"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          Log out
+        </button>
       </div>
-    </div>
+    </AuthShell>
   )
 }

@@ -1,9 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { CheckCircle2, Loader2, Lock, XCircle } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Eye, EyeOff, Loader2, XCircle } from 'lucide-react'
 import { useQueryClient } from '@tanstack/react-query'
-import { BrandMark } from '../components/BrandMark.tsx'
-import { ThemeToggle } from '../components/ThemeToggle.tsx'
+import { AuthShell } from '../components/AuthShell.tsx'
 import { api, getErrorMessage } from '../lib/api.ts'
 import { getGateRouteForUser } from '../lib/auth.ts'
 import { queryKeys } from '../lib/queryKeys.ts'
@@ -11,12 +10,27 @@ import { LIMITS, type HandleAvailability } from '../types.ts'
 
 const HANDLE_RE = /^[A-Za-z0-9_]{3,20}$/
 
+function getPasswordStrength(pw: string): { score: number; label: string; color: string } {
+  if (!pw) return { score: 0, label: '', color: 'var(--border-subtle)' }
+  let score = 0
+  if (pw.length >= 10) score += 1
+  if (pw.length >= 14) score += 1
+  if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score += 1
+  if (/\d/.test(pw) || /[^A-Za-z0-9]/.test(pw)) score += 1
+
+  if (score <= 1) return { score: 1, label: 'Weak — use 10+ characters', color: 'var(--md-secondary)' }
+  if (score === 2) return { score: 2, label: 'Fair — add numbers or symbols', color: 'var(--color-warning)' }
+  if (score === 3) return { score: 3, label: 'Good', color: 'var(--md-primary)' }
+  return { score: 4, label: 'Strong', color: 'var(--md-tertiary)' }
+}
+
 export function SignupPage() {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [handle, setHandle] = useState('')
   const [displayName, setDisplayName] = useState('')
   const [ageConfirmed, setAgeConfirmed] = useState(false)
@@ -32,6 +46,7 @@ export function SignupPage() {
 
   const cleanedHandle = handle.trim()
   const isValidHandleFormat = HANDLE_RE.test(cleanedHandle)
+  const strength = getPasswordStrength(password)
 
   useEffect(() => {
     if (!cleanedHandle || !isValidHandleFormat) {
@@ -53,7 +68,7 @@ export function SignupPage() {
           setCheckingHandle(false)
         }
       }
-    }, 350)
+    }, 320)
 
     return () => {
       window.clearTimeout(timer)
@@ -74,7 +89,7 @@ export function SignupPage() {
     e.preventDefault()
     setError(null)
     if (!ageConfirmed || !acceptTerms) {
-      setError('Please confirm your age (16+) and accept the Terms and Community Guidelines.')
+      setError('Please confirm you are 16+ and accept the Terms, Guidelines, and Privacy Policy.')
       return
     }
     if (password.length < LIMITS.passwordMin || password.length > LIMITS.passwordMax) {
@@ -102,67 +117,59 @@ export function SignupPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-4 py-10">
-      <div className="mb-6 flex w-full max-w-md items-center justify-between">
-        <BrandMark to="/" />
-        <ThemeToggle />
-      </div>
+    <AuthShell
+      step={1}
+      title="Claim your pseudonymous @handle."
+      subtitle="Pick any handle and display name. After verifying your email and student status via SheerID, you’ll enter the global feed."
+    >
+      <h1 className="font-display text-2xl font-bold tracking-[-0.25px]">Create your student account</h1>
+      <p className="mt-1.5 text-sm" style={{ color: 'var(--text-muted)' }}>
+        Your real name, college, and email are never shown to other students.
+      </p>
 
-      <div className="hc-card w-full max-w-md rounded-2xl p-6 sm:p-8">
-        <h1 className="text-2xl font-bold">Create your student account</h1>
+      {error && (
         <div
-          className="mt-3 flex items-start gap-2.5 rounded-xl border p-3 text-xs leading-relaxed"
+          role="alert"
+          className="mt-4 rounded-xl border px-3.5 py-2.5 text-sm font-medium"
           style={{
-            borderColor: 'var(--color-border)',
-            backgroundColor: 'var(--color-btn-primary-soft)',
+            borderColor: 'var(--color-danger)',
+            backgroundColor: 'var(--color-danger-soft)',
+            color: 'var(--md-on-error-container)',
           }}
         >
-          <Lock className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--color-btn-primary)' }} aria-hidden="true" />
-          <span>
-            <strong>Privacy first:</strong> Your email, real name, and college are never shown to
-            other users. Pick any pseudonymous @handle and display name.
-          </span>
+          {error}
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+        <div>
+          <label htmlFor="signup-email" className="mb-1.5 block text-sm font-semibold">
+            Email{' '}
+            <span className="font-mono-meta text-xs font-normal" style={{ color: 'var(--text-muted)' }}>
+              (private · encrypted)
+            </span>
+          </label>
+          <input
+            id="signup-email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="hc-input"
+            placeholder="you@example.com"
+          />
         </div>
 
-        {error && (
-          <div
-            role="alert"
-            className="mt-4 rounded-xl border px-3.5 py-2.5 text-sm"
-            style={{
-              borderColor: 'var(--color-danger)',
-              backgroundColor: 'var(--color-danger-soft)',
-              color: 'var(--color-danger)',
-            }}
-          >
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+        <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="signup-email" className="mb-1 block text-sm font-medium">
-              Email <span className="text-xs font-normal" style={{ color: 'var(--color-muted)' }}>(private)</span>
-            </label>
-            <input
-              id="signup-email"
-              type="email"
-              autoComplete="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="hc-input"
-              placeholder="you@example.com"
-            />
-          </div>
-
-          <div>
-            <label htmlFor="signup-handle" className="mb-1 block text-sm font-medium">
+            <label htmlFor="signup-handle" className="mb-1.5 block text-sm font-semibold">
               Handle
             </label>
             <div className="relative">
               <span
-                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm"
-                style={{ color: 'var(--color-muted)' }}
+                className="font-mono-meta pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold"
+                style={{ color: 'var(--md-primary)' }}
               >
                 @
               </span>
@@ -175,35 +182,35 @@ export function SignupPage() {
                 maxLength={LIMITS.handleMax}
                 value={handle}
                 onChange={(e) => setHandle(e.target.value.replace(/[^A-Za-z0-9_]/g, ''))}
-                className="hc-input pl-8 pr-9"
-                placeholder="campus_owl"
+                className="hc-input font-mono-meta pl-8 pr-9 text-sm"
+                placeholder="quiet_compiler"
               />
               <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2">
                 {checkingHandle ? (
-                  <Loader2 className="h-4 w-4 animate-spin" style={{ color: 'var(--color-muted)' }} />
+                  <Loader2 className="h-4 w-4 animate-spin" style={{ color: 'var(--text-muted)' }} />
                 ) : handleStatus?.available ? (
-                  <CheckCircle2 className="h-4 w-4" style={{ color: 'var(--color-success)' }} />
+                  <CheckCircle2 className="h-4 w-4" style={{ color: 'var(--md-tertiary)' }} />
                 ) : handleStatus && !handleStatus.available ? (
-                  <XCircle className="h-4 w-4" style={{ color: 'var(--color-danger)' }} />
+                  <XCircle className="h-4 w-4" style={{ color: 'var(--md-secondary)' }} />
                 ) : null}
               </span>
             </div>
             {handleStatus && (
               <p
-                className="mt-1 text-xs"
+                className="font-mono-meta mt-1 text-[11px] font-bold"
                 style={{
-                  color: handleStatus.available ? 'var(--color-success)' : 'var(--color-danger)',
+                  color: handleStatus.available ? 'var(--md-tertiary)' : 'var(--md-secondary)',
                 }}
               >
                 {handleStatus.available
                   ? `@${handle.trim()} is available`
-                  : handleStatus.reason || 'That handle is not available.'}
+                  : handleStatus.reason || 'Handle unavailable'}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="signup-display-name" className="mb-1 block text-sm font-medium">
+            <label htmlFor="signup-display-name" className="mb-1.5 block text-sm font-semibold">
               Display name
             </label>
             <input
@@ -217,79 +224,119 @@ export function SignupPage() {
               placeholder="Pseudonym or nickname"
             />
           </div>
+        </div>
 
-          <div>
-            <label htmlFor="signup-password" className="mb-1 block text-sm font-medium">
-              Password
-            </label>
+        <div>
+          <label htmlFor="signup-password" className="mb-1.5 block text-sm font-semibold">
+            Password
+          </label>
+          <div className="relative">
             <input
               id="signup-password"
-              type="password"
+              type={showPassword ? 'text' : 'password'}
               autoComplete="new-password"
               required
               minLength={LIMITS.passwordMin}
               maxLength={LIMITS.passwordMax}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="hc-input"
+              className="hc-input pr-11"
               placeholder="At least 10 characters"
             />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-1.5 hc-hover"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
           </div>
+          {password.length > 0 && (
+            <div className="mt-2 space-y-1">
+              <div className="grid grid-cols-4 gap-1.5">
+                {[1, 2, 3, 4].map((seg) => (
+                  <div
+                    key={seg}
+                    className="h-1 rounded-full transition-colors"
+                    style={{
+                      backgroundColor:
+                        seg <= strength.score ? strength.color : 'var(--border-subtle)',
+                    }}
+                  />
+                ))}
+              </div>
+              <p className="font-mono-meta text-[11px]" style={{ color: strength.color }}>
+                {strength.label}
+              </p>
+            </div>
+          )}
+        </div>
 
-          <div className="space-y-2.5 pt-1 text-sm">
-            <label className="flex cursor-pointer items-start gap-2.5">
-              <input
-                type="checkbox"
-                checked={ageConfirmed}
-                onChange={(e) => setAgeConfirmed(e.target.checked)}
-                required
-                className="mt-1 accent-[var(--color-btn-primary)]"
-              />
-              <span>I confirm that I am 16 years of age or older.</span>
-            </label>
+        <div className="space-y-2.5 pt-1 text-sm">
+          <label className="flex cursor-pointer items-start gap-2.5">
+            <input
+              type="checkbox"
+              checked={ageConfirmed}
+              onChange={(e) => setAgeConfirmed(e.target.checked)}
+              required
+              className="mt-1 accent-[var(--md-primary)]"
+            />
+            <span>I confirm that I am 16 years of age or older.</span>
+          </label>
 
-            <label className="flex cursor-pointer items-start gap-2.5">
-              <input
-                type="checkbox"
-                checked={acceptTerms}
-                onChange={(e) => setAcceptTerms(e.target.checked)}
-                required
-                className="mt-1 accent-[var(--color-btn-primary)]"
-              />
-              <span>
-                I accept the{' '}
-                <Link to="/terms" className="underline" style={{ color: 'var(--color-link)' }}>
-                  Terms of Service
-                </Link>
-                ,{' '}
-                <Link to="/guidelines" className="underline" style={{ color: 'var(--color-link)' }}>
-                  Community Guidelines
-                </Link>
-                , and{' '}
-                <Link to="/privacy" className="underline" style={{ color: 'var(--color-link)' }}>
-                  Privacy Policy
-                </Link>
-                .
-              </span>
-            </label>
-          </div>
+          <label className="flex cursor-pointer items-start gap-2.5">
+            <input
+              type="checkbox"
+              checked={acceptTerms}
+              onChange={(e) => setAcceptTerms(e.target.checked)}
+              required
+              className="mt-1 accent-[var(--md-primary)]"
+            />
+            <span>
+              I accept the{' '}
+              <Link to="/terms" className="font-medium underline" style={{ color: 'var(--md-primary)' }}>
+                Terms of Service
+              </Link>
+              ,{' '}
+              <Link to="/guidelines" className="font-medium underline" style={{ color: 'var(--md-primary)' }}>
+                Community Guidelines
+              </Link>
+              , and{' '}
+              <Link to="/privacy" className="font-medium underline" style={{ color: 'var(--md-primary)' }}>
+                Privacy Policy
+              </Link>
+              .
+            </span>
+          </label>
+        </div>
 
-          <button
-            type="submit"
-            disabled={submitting || checkingHandle || (handleStatus !== null && !handleStatus.available)}
-            className="hc-btn-primary w-full py-2.5 text-sm"
-          >
-            {submitting ? 'Creating account...' : 'Sign up'}
-          </button>
-        </form>
+        <button
+          type="submit"
+          disabled={submitting || checkingHandle || (handleStatus !== null && !handleStatus.available)}
+          className="hc-btn-primary mt-2 w-full py-2.5 text-sm"
+        >
+          {submitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              Creating account...
+            </>
+          ) : (
+            <>
+              Continue to email verification
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </>
+          )}
+        </button>
+      </form>
 
-        <p className="mt-6 text-center text-sm" style={{ color: 'var(--color-muted)' }}>
-          Already have an account?{' '}
-          <Link to="/login" className="font-semibold hover:underline" style={{ color: 'var(--color-link)' }}>
-            Log in
-          </Link>
-        </p>
-      </div>
-    </div>
+      <p className="mt-6 text-center text-sm" style={{ color: 'var(--text-muted)' }}>
+        Already have an account?{' '}
+        <Link to="/login" className="font-semibold hover:underline" style={{ color: 'var(--md-primary)' }}>
+          Log in
+        </Link>
+      </p>
+    </AuthShell>
   )
 }
