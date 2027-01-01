@@ -130,7 +130,7 @@ export function SignupPage() {
       {error && (
         <div
           role="alert"
-          className="mt-4 rounded-xl border px-3.5 py-2.5 text-sm font-medium"
+          className="mt-4 rounded border px-3.5 py-2.5 text-sm font-medium"
           style={{
             borderColor: 'var(--color-danger)',
             backgroundColor: 'var(--color-danger-soft)',
@@ -315,7 +315,7 @@ export function SignupPage() {
         <button
           type="submit"
           disabled={submitting || checkingHandle || (handleStatus !== null && !handleStatus.available)}
-          className="hc-btn-primary mt-2 w-full py-2.5 text-sm"
+          className="hc-btn-primary hc-shadow-sm mt-2 w-full py-2.5 text-sm font-bold tracking-tight"
         >
           {submitting ? (
             <>

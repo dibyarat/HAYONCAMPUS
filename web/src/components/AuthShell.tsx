@@ -23,7 +23,7 @@ const STEPS: Array<{ num: AuthStep; code: string; label: string }> = [
 export function AuthShell({ children, step, title, subtitle }: AuthShellProps) {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex min-h-screen flex-col">
+      <div className="hc-dot-grid flex min-h-screen flex-col">
         {/* Top bar */}
         <header
           className="hc-glass sticky top-0 z-20 border-b"
@@ -33,7 +33,7 @@ export function AuthShell({ children, step, title, subtitle }: AuthShellProps) {
             <BrandMark to="/" />
             <div className="flex items-center gap-2.5">
               <ThemeToggle />
-              <Link to="/" className="hc-btn-ghost px-3.5 py-1.5 text-sm">
+              <Link to="/" className="hc-btn-secondary px-3.5 py-1.5 text-sm">
                 Back to home
               </Link>
             </div>
@@ -45,7 +45,7 @@ export function AuthShell({ children, step, title, subtitle }: AuthShellProps) {
           {/* Left editorial privacy rail (desktop) */}
           <div className="hidden space-y-6 lg:col-span-5 lg:block">
             <div
-              className="font-mono-meta inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold"
+              className="font-mono-meta inline-flex items-center gap-2 rounded border border-[#111019]/15 px-3 py-1 text-xs font-bold uppercase tracking-wider"
               style={{
                 backgroundColor: 'var(--md-tertiary-container)',
                 color: 'var(--md-on-tertiary-container)',
@@ -67,11 +67,8 @@ export function AuthShell({ children, step, title, subtitle }: AuthShellProps) {
 
             {/* Optional onboarding step progress */}
             {step && (
-              <div className="hc-card rounded-[20px] p-5">
-                <div
-                  className="font-mono-meta mb-3.5 text-[11px] font-bold uppercase tracking-wider"
-                  style={{ color: 'var(--text-muted)' }}
-                >
+              <div className="hc-card hc-shadow-sm p-5">
+                <div className="hc-section-label mb-3.5">
                   Onboarding progress · Step {step} of 3
                 </div>
                 <ol className="space-y-2.5">
@@ -81,7 +78,7 @@ export function AuthShell({ children, step, title, subtitle }: AuthShellProps) {
                     return (
                       <li key={s.code} className="flex items-center gap-3 text-sm">
                         <span
-                          className="font-mono-meta flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold"
+                          className="font-mono-meta flex h-7 w-7 shrink-0 items-center justify-center rounded text-xs font-bold"
                           style={
                             done
                               ? {
@@ -161,9 +158,9 @@ export function AuthShell({ children, step, title, subtitle }: AuthShellProps) {
                   const done = s.num < step
                   const active = s.num === step
                   return (
-                    <span
-                      key={s.code}
-                      className="font-mono-meta rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+                      <span
+                        key={s.code}
+                        className="font-mono-meta rounded px-2.5 py-0.5 text-[11px] font-bold"
                       style={
                         done
                           ? {
@@ -188,7 +185,7 @@ export function AuthShell({ children, step, title, subtitle }: AuthShellProps) {
               </div>
             )}
 
-            <div className="hc-card rounded-[24px] p-6 sm:p-8">{children}</div>
+            <div className="hc-card hc-shadow-accent p-6 sm:p-8">{children}</div>
           </motion.div>
         </main>
       </div>

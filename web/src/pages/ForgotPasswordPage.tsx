@@ -30,8 +30,9 @@ export function ForgotPasswordPage() {
       subtitle="We’ll send a one-time 6-digit reset code to your encrypted email without revealing whether an account exists."
     >
       <div
-        className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full"
+        className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded border"
         style={{
+          borderColor: 'var(--color-border)',
           backgroundColor: 'var(--color-btn-primary-soft)',
           color: 'var(--md-primary)',
         }}
@@ -72,7 +73,7 @@ export function ForgotPasswordPage() {
           </div>
           <Link
             to={`/reset-password?email=${encodeURIComponent(email.trim())}`}
-            className="hc-btn-primary w-full py-2.5 text-sm"
+            className="hc-btn-primary hc-shadow-sm w-full py-2.5 text-sm font-bold tracking-tight"
           >
             Enter reset code
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -96,7 +97,7 @@ export function ForgotPasswordPage() {
             />
           </div>
 
-          <button type="submit" disabled={submitting} className="hc-btn-primary w-full py-2.5 text-sm">
+          <button type="submit" disabled={submitting} className="hc-btn-primary hc-shadow-sm w-full py-2.5 text-sm font-bold tracking-tight">
             {submitting ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

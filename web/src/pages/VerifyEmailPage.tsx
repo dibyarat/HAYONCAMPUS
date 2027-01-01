@@ -76,8 +76,9 @@ export function VerifyEmailPage() {
       subtitle="We verify your email once so you can recover your account safely. It is never displayed to any other student."
     >
       <div
-        className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full"
+        className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded border"
         style={{
+          borderColor: 'var(--color-border)',
           backgroundColor: 'var(--color-btn-primary-soft)',
           color: 'var(--md-primary)',
         }}
@@ -117,7 +118,7 @@ export function VerifyEmailPage() {
         <button
           type="submit"
           disabled={submitting || code.length < 6}
-          className="hc-btn-primary w-full py-2.5 text-sm"
+          className="hc-btn-primary hc-shadow-sm w-full py-2.5 text-sm font-bold tracking-tight"
         >
           {submitting ? (
             <>

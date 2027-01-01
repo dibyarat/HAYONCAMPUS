@@ -112,7 +112,7 @@ export function VerifyStudentPage() {
       subtitle="SheerID confirms active college enrollment across all countries. HayonCampus receives only a pass/fail result — never your documents or school."
     >
       <div
-        className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full"
+        className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded border border-[#111019]/15"
         style={{
           backgroundColor: 'var(--md-tertiary-container)',
           color: 'var(--md-on-tertiary-container)',
@@ -151,7 +151,7 @@ export function VerifyStudentPage() {
           type="button"
           onClick={handleStart}
           disabled={starting}
-          className="hc-btn-primary flex-1 py-2.5 text-sm"
+          className="hc-btn-primary hc-shadow-sm flex-1 py-2.5 text-sm font-bold tracking-tight"
         >
           {starting ? (
             <>

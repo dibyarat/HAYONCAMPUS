@@ -118,7 +118,7 @@ export function ResetPasswordPage() {
         <button
           type="submit"
           disabled={submitting || code.length < 6}
-          className="hc-btn-primary mt-2 w-full py-2.5 text-sm"
+          className="hc-btn-primary hc-shadow-sm mt-2 w-full py-2.5 text-sm font-bold tracking-tight"
         >
           {submitting ? (
             <>
