@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Eye, EyeOff, Loader2 } from 'lucide-react'
 import { useQueryClient } from '@tanstack/react-query'
 import { AuthShell } from '../components/AuthShell.tsx'
-import { api, getErrorMessage } from '../lib/api.ts'
+import { ApiError, api, getErrorMessage } from '../lib/api.ts'
 import { getGateRouteForUser } from '../lib/auth.ts'
 import { queryKeys } from '../lib/queryKeys.ts'
 
@@ -25,7 +25,11 @@ export function LoginPage() {
       queryClient.setQueryData(queryKeys.me, me)
       navigate(getGateRouteForUser(me), { replace: true })
     } catch (err) {
-      setError(getErrorMessage(err, 'Invalid email or password.'))
+      if (err instanceof ApiError && err.status === 401) {
+        setError('Invalid email or password.')
+      } else {
+        setError(getErrorMessage(err, 'Invalid email or password.'))
+      }
     } finally {
       setSubmitting(false)
     }
@@ -100,7 +104,7 @@ export function LoginPage() {
               type="button"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-1.5 hc-hover"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer rounded p-1.5 hc-hover"
               style={{ color: 'var(--text-muted)' }}
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}

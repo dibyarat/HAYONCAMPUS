@@ -18,10 +18,10 @@ function getPasswordStrength(pw: string): { score: number; label: string; color:
   if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score += 1
   if (/\d/.test(pw) || /[^A-Za-z0-9]/.test(pw)) score += 1
 
-  if (score <= 1) return { score: 1, label: 'Weak — use 10+ characters', color: 'var(--md-secondary)' }
+  if (score <= 1) return { score: 1, label: 'Weak — use 10+ characters', color: 'var(--color-danger)' }
   if (score === 2) return { score: 2, label: 'Fair — add numbers or symbols', color: 'var(--color-warning)' }
   if (score === 3) return { score: 3, label: 'Good', color: 'var(--md-primary)' }
-  return { score: 4, label: 'Strong', color: 'var(--md-tertiary)' }
+  return { score: 4, label: 'Strong', color: 'var(--color-success)' }
 }
 
 export function SignupPage() {
@@ -182,16 +182,16 @@ export function SignupPage() {
                 maxLength={LIMITS.handleMax}
                 value={handle}
                 onChange={(e) => setHandle(e.target.value.replace(/[^A-Za-z0-9_]/g, ''))}
-                className="hc-input font-mono-meta pl-8 pr-9 text-sm"
+                className="hc-input font-mono-meta pl-9 pr-10 text-sm"
                 placeholder="quiet_compiler"
               />
               <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2">
                 {checkingHandle ? (
                   <Loader2 className="h-4 w-4 animate-spin" style={{ color: 'var(--text-muted)' }} />
                 ) : handleStatus?.available ? (
-                  <CheckCircle2 className="h-4 w-4" style={{ color: 'var(--md-tertiary)' }} />
+                  <CheckCircle2 className="h-4 w-4" style={{ color: 'var(--color-success)' }} />
                 ) : handleStatus && !handleStatus.available ? (
-                  <XCircle className="h-4 w-4" style={{ color: 'var(--md-secondary)' }} />
+                  <XCircle className="h-4 w-4" style={{ color: 'var(--color-danger)' }} />
                 ) : null}
               </span>
             </div>
@@ -199,7 +199,7 @@ export function SignupPage() {
               <p
                 className="font-mono-meta mt-1 text-[11px] font-bold"
                 style={{
-                  color: handleStatus.available ? 'var(--md-tertiary)' : 'var(--md-secondary)',
+                  color: handleStatus.available ? 'var(--color-success)' : 'var(--color-danger)',
                 }}
               >
                 {handleStatus.available
@@ -247,7 +247,7 @@ export function SignupPage() {
               type="button"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-1.5 hc-hover"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer rounded p-1.5 hc-hover"
               style={{ color: 'var(--text-muted)' }}
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}

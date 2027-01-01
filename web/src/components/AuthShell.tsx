@@ -134,7 +134,7 @@ export function AuthShell({ children, step, title, subtitle }: AuthShellProps) {
               <div className="hc-nested-tile flex items-start gap-3 p-3.5">
                 <UserCheck
                   className="mt-0.5 h-4 w-4 shrink-0"
-                  style={{ color: 'var(--md-tertiary)' }}
+                  style={{ color: 'var(--color-success)' }}
                   aria-hidden="true"
                 />
                 <div>
