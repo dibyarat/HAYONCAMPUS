@@ -218,7 +218,9 @@ pub async fn signup(
     .execute(&state.db)
     .await?;
 
-    issue_email_code(&state, user_id, &norm_email, "verify_email").await?;
+    if let Err(err) = issue_email_code(&state, user_id, &norm_email, "verify_email").await {
+        tracing::error!(error = ?err, user_id = %user_id, "failed to send signup verification email");
+    }
     let cookie = create_session(&state, user_id).await?;
 
     let me = Me {
@@ -455,7 +457,9 @@ pub async fn forgot_password(
     .fetch_optional(&state.db)
     .await?
     {
-        let _ = issue_email_code(&state, user_id, &norm_email, "reset_password").await;
+        if let Err(err) = issue_email_code(&state, user_id, &norm_email, "reset_password").await {
+            tracing::error!(error = ?err, user_id = %user_id, "failed to send password reset email");
+        }
     }
     // Always 204 to prevent account enumeration.
     Ok(StatusCode::NO_CONTENT)
