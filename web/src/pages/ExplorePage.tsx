@@ -85,7 +85,7 @@ export function ExplorePage() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Search posts, people, or #tags..."
               aria-label="Search"
-              className="hc-input rounded-full pl-10 text-sm"
+              className="hc-input pl-10 text-sm"
             />
           </form>
         </search>
@@ -113,7 +113,7 @@ export function ExplorePage() {
                   {t.label}
                   {active && (
                     <span
-                      className="absolute bottom-0 left-1/2 h-0.5 w-12 -translate-x-1/2 rounded-full"
+                      className="absolute bottom-0 left-1/2 h-[3px] w-12 -translate-x-1/2"
                       style={{ backgroundColor: 'var(--color-btn-primary)' }}
                     />
                   )}
@@ -126,9 +126,9 @@ export function ExplorePage() {
 
       {!q ? (
         <section className="p-4">
-          <h1 className="mb-3 text-lg font-bold">Trending right now</h1>
+          <h1 className="hc-section-label mb-3">Campus conversations · Trending</h1>
           {trending && trending.length > 0 ? (
-            <div className="hc-card divide-y overflow-hidden rounded-2xl" style={{ borderColor: 'var(--color-border)' }}>
+            <div className="hc-card hc-shadow-sm divide-y overflow-hidden" style={{ borderColor: 'var(--color-border)' }}>
               {trending.map((t, idx) => (
                 <Link
                   key={t.tag}
@@ -172,13 +172,15 @@ export function ExplorePage() {
             </p>
           }
         >
-          {posts.map((item, idx) => (
-            <PostCard
-              key={`${item.post.id}-${idx}`}
-              post={item.post}
-              repostedBy={item.repostedBy}
-            />
-          ))}
+          <div className="space-y-3 px-4 py-3">
+            {posts.map((item, idx) => (
+              <PostCard
+                key={`${item.post.id}-${idx}`}
+                post={item.post}
+                repostedBy={item.repostedBy}
+              />
+            ))}
+          </div>
         </InfiniteList>
       ) : type === 'users' ? (
         <InfiniteList

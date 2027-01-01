@@ -41,10 +41,8 @@ export function Modal({
         className="fixed inset-0 bg-black/60 backdrop-blur-[2px]"
       />
       <div
-        className={`relative z-10 w-full ${maxWidthClass} max-h-[90vh] overflow-y-auto rounded-2xl border shadow-2xl`}
+        className={`hc-card hc-shadow-accent relative z-10 w-full ${maxWidthClass} max-h-[90vh] overflow-y-auto`}
         style={{
-          backgroundColor: 'var(--color-card)',
-          borderColor: 'var(--color-border)',
           color: 'var(--color-text)',
         }}
       >

@@ -95,9 +95,11 @@ export function PostDetailPage() {
               </p>
             }
           >
-            {replies.map((r) => (
-              <PostCard key={r.id} post={r} />
-            ))}
+            <div className="space-y-3 px-4 py-3">
+              {replies.map((r) => (
+                <PostCard key={r.id} post={r} />
+              ))}
+            </div>
           </InfiniteList>
         </>
       )}

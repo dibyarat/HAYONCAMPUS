@@ -56,13 +56,15 @@ export function HashtagPage() {
           </p>
         }
       >
-        {items.map((item, idx) => (
-          <PostCard
-            key={`${item.post.id}-${idx}`}
-            post={item.post}
-            repostedBy={item.repostedBy}
-          />
-        ))}
+        <div className="space-y-3 px-4 py-3">
+          {items.map((item, idx) => (
+            <PostCard
+              key={`${item.post.id}-${idx}`}
+              post={item.post}
+              repostedBy={item.repostedBy}
+            />
+          ))}
+        </div>
       </InfiniteList>
     </div>
   )

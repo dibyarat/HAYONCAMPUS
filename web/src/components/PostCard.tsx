@@ -107,8 +107,8 @@ export function PostCard({ post, repostedBy, isFocused = false }: PostCardProps)
   if (post.deleted) {
     return (
       <article
-        className="border-b px-4 py-4 text-sm italic"
-        style={{ borderColor: 'var(--color-border)', color: 'var(--color-muted)' }}
+        className="hc-card px-4 py-4 text-sm italic"
+        style={{ color: 'var(--color-muted)' }}
       >
         This post is unavailable.
       </article>
@@ -234,8 +234,7 @@ export function PostCard({ post, repostedBy, isFocused = false }: PostCardProps)
 
   return (
     <article
-      className={`border-b px-4 py-3.5 ${isFocused ? '' : 'hc-hover'}`}
-      style={{ borderColor: 'var(--color-border)' }}
+      className={`hc-card px-4 py-3.5 ${isFocused ? '' : 'transition-colors hover:border-[var(--hc-violet)]'}`}
     >
       {repostedBy && (
         <div
@@ -303,7 +302,7 @@ export function PostCard({ post, repostedBy, isFocused = false }: PostCardProps)
               </button>
               {menuOpen && (
                 <div
-                  className="absolute right-0 top-8 z-20 w-48 overflow-hidden rounded-xl border py-1 shadow-xl"
+                  className="hc-shadow-sm absolute right-0 top-8 z-20 w-48 overflow-hidden rounded border py-1"
                   style={{
                     backgroundColor: 'var(--color-card)',
                     borderColor: 'var(--color-border)',
@@ -392,7 +391,7 @@ export function PostCard({ post, repostedBy, isFocused = false }: PostCardProps)
             <div className="mt-2.5">
               {post.quote.deleted ? (
                 <div
-                  className="rounded-xl border px-3 py-2.5 text-xs italic"
+                  className="rounded border px-3 py-2.5 text-xs italic"
                   style={{ borderColor: 'var(--color-border)', color: 'var(--color-muted)' }}
                 >
                   This post is unavailable.
@@ -401,7 +400,7 @@ export function PostCard({ post, repostedBy, isFocused = false }: PostCardProps)
                 <button
                   type="button"
                   onClick={() => navigate(`/post/${post.quote!.id}`)}
-                  className="block w-full rounded-xl border p-3 text-left hc-hover"
+                  className="block w-full rounded border p-3 text-left hc-hover"
                   style={{ borderColor: 'var(--color-border)' }}
                 >
                   <div className="flex items-center gap-1.5 text-xs">
@@ -452,7 +451,7 @@ export function PostCard({ post, repostedBy, isFocused = false }: PostCardProps)
               type="button"
               onClick={() => openCompose({ kind: 'reply', post })}
               aria-label={`Reply (${post.replyCount})`}
-              className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs hc-hover"
+              className="inline-flex items-center gap-1.5 rounded px-2 py-1.5 text-xs hc-hover"
             >
               <MessageCircle className="h-4 w-4" />
               <span className="tabular-nums">{post.replyCount > 0 ? formatCount(post.replyCount) : ''}</span>
@@ -465,7 +464,7 @@ export function PostCard({ post, repostedBy, isFocused = false }: PostCardProps)
                 onClick={() => setRepostMenuOpen((o) => !o)}
                 aria-label={`Repost (${post.repostCount})`}
                 aria-expanded={repostMenuOpen}
-                className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs hc-hover"
+                className="inline-flex items-center gap-1.5 rounded px-2 py-1.5 text-xs hc-hover"
                 style={{ color: post.repostedByMe ? 'var(--color-success)' : undefined }}
               >
                 <Repeat2 className="h-4 w-4" />
@@ -473,7 +472,7 @@ export function PostCard({ post, repostedBy, isFocused = false }: PostCardProps)
               </button>
               {repostMenuOpen && (
                 <div
-                  className="absolute left-0 top-8 z-20 w-40 overflow-hidden rounded-xl border py-1 shadow-xl"
+                  className="hc-shadow-sm absolute left-0 top-8 z-20 w-40 overflow-hidden rounded border py-1"
                   style={{
                     backgroundColor: 'var(--color-card)',
                     borderColor: 'var(--color-border)',
@@ -508,7 +507,7 @@ export function PostCard({ post, repostedBy, isFocused = false }: PostCardProps)
               type="button"
               onClick={handleToggleLike}
               aria-label={post.likedByMe ? `Unlike (${post.likeCount})` : `Like (${post.likeCount})`}
-              className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs hc-hover"
+              className="inline-flex items-center gap-1.5 rounded px-2 py-1.5 text-xs hc-hover"
               style={{ color: post.likedByMe ? 'var(--color-danger)' : undefined }}
             >
               <Heart className="h-4 w-4" fill={post.likedByMe ? 'currentColor' : 'none'} />
@@ -520,7 +519,7 @@ export function PostCard({ post, repostedBy, isFocused = false }: PostCardProps)
               type="button"
               onClick={handleShare}
               aria-label="Copy link to post"
-              className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs hc-hover"
+              className="inline-flex items-center gap-1.5 rounded px-2 py-1.5 text-xs hc-hover"
             >
               <Share2 className="h-4 w-4" />
             </button>

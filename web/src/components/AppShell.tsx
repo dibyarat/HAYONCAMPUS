@@ -99,188 +99,201 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <AppModalsContext.Provider value={modalsValue}>
-      <div className="mx-auto flex min-h-screen max-w-[1260px] justify-center">
-        {/* Left Navigation Sidebar (md+) */}
-        <aside className="sticky top-0 hidden h-screen w-[72px] shrink-0 flex-col justify-between px-2 py-4 md:flex xl:w-[250px] xl:px-4">
-          <div className="space-y-3">
-            <div className="px-2">
-              <div className="hidden xl:block">
+      <div className="hc-dot-grid min-h-screen">
+        <div className="mx-auto flex min-h-screen max-w-[1260px] justify-center">
+          {/* Left Navigation Sidebar (md+ with labels where space allows) */}
+          <aside className="sticky top-0 hidden h-screen w-[208px] shrink-0 flex-col justify-between px-3 py-4 md:flex xl:w-[244px] xl:px-4">
+            <div className="space-y-4">
+              <div className="px-1.5">
                 <BrandMark to="/home" />
               </div>
-              <div className="xl:hidden">
-                <BrandMark to="/home" showText={false} />
-              </div>
-            </div>
 
-            <nav aria-label="Primary" className="space-y-1">
-              {navItems.map((item) => {
-                const Icon = item.icon
-                return (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    className="flex items-center justify-center gap-3.5 rounded px-3 py-2.5 text-[15px] font-medium hc-hover xl:justify-start"
-                    style={({ isActive }) => ({
-                      color: isActive ? 'var(--accent-text)' : 'var(--text-primary)',
-                      backgroundColor: isActive ? 'var(--color-btn-primary-soft)' : undefined,
-                      fontWeight: isActive ? 700 : 500,
-                    })}
-                  >
-                    <span className="relative">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                      {item.badge > 0 && (
-                        <span
-                          className="absolute -right-2 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-bold"
-                          style={{
-                            backgroundColor: 'var(--color-btn-primary)',
-                            color: 'var(--color-btn-primary-text)',
-                          }}
-                        >
-                          {item.badge > 99 ? '99+' : item.badge}
-                        </span>
-                      )}
-                    </span>
-                    <span className="hidden xl:inline">{item.label}</span>
-                  </NavLink>
-                )
-              })}
-            </nav>
-
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={() => openCompose({ kind: 'new' })}
-                className="hc-btn-primary w-full py-2.5 text-sm"
-                aria-label="Create new post"
-              >
-                <Feather className="h-4 w-4 xl:hidden" />
-                <span className="hidden xl:inline">Post</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <div className="flex justify-center xl:justify-start">
-              <ThemeToggle showLabel className="xl:w-full xl:justify-start" />
-            </div>
-            {me && (
-              <Link
-                to={profilePath}
-                className="flex items-center justify-center gap-2.5 rounded-full p-2 hc-hover xl:justify-start"
-              >
-                <Avatar src={me.avatarUrl} name={me.displayName} size="sm" />
-                <div className="hidden min-w-0 flex-1 xl:block">
-                  <div className="truncate text-sm font-semibold">{me.displayName}</div>
-                  <div className="truncate text-xs" style={{ color: 'var(--color-muted)' }}>
-                    @{me.handle}
-                  </div>
-                </div>
-              </Link>
-            )}
-          </div>
-        </aside>
-
-        {/* Center Main Column */}
-        <main
-          className="min-h-screen w-full max-w-[600px] flex-1 border-x pb-20 md:pb-6"
-          style={{ borderColor: 'var(--color-border)' }}
-        >
-          {children}
-        </main>
-
-        {/* Right Sidebar (lg+) */}
-        <aside className="sticky top-0 hidden h-screen w-[320px] shrink-0 space-y-4 overflow-y-auto px-4 py-4 lg:block">
-          <search>
-            <form onSubmit={handleSearch} className="relative">
-              <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2"
-                style={{ color: 'var(--color-muted)' }}
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={searchInput}
-                onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Search posts, @handles, #tags"
-                aria-label="Search HayonCampus"
-                className="hc-input rounded-full pl-10 text-sm"
-              />
-            </form>
-          </search>
-
-          {/* Trending */}
-          <section className="hc-card rounded-2xl p-4">
-            <h2 className="mb-3 text-base font-bold">Trending</h2>
-            {trending && trending.length > 0 ? (
-              <ul className="space-y-2.5">
-                {trending.slice(0, 6).map((t) => (
-                  <li key={t.tag}>
-                    <Link
-                      to={`/hashtag/${encodeURIComponent(t.tag)}`}
-                      className="block rounded-lg px-2 py-1 hc-hover"
+              <nav aria-label="Primary" className="space-y-1.5">
+                {navItems.map((item) => {
+                  const Icon = item.icon
+                  return (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      className={({ isActive }) =>
+                        `flex items-center gap-3 rounded px-3 py-2.5 text-[15px] transition-colors ${
+                          isActive ? 'hc-nav-active font-bold' : 'font-medium hc-hover'
+                        }`
+                      }
+                      style={({ isActive }) => ({
+                        color: isActive ? '#FFFFFF' : 'var(--text-primary)',
+                      })}
                     >
-                      <div className="text-sm font-semibold" style={{ color: 'var(--color-link)' }}>
-                        #{t.tag}
-                      </div>
-                      <div className="text-xs" style={{ color: 'var(--color-muted)' }}>
-                        {t.postCount} post{t.postCount === 1 ? '' : 's'}
-                      </div>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-xs" style={{ color: 'var(--color-muted)' }}>
-                No trending tags yet.
-              </p>
-            )}
-          </section>
+                      {({ isActive }) => (
+                        <>
+                          <span className="relative shrink-0">
+                            <Icon className="h-5 w-5" aria-hidden="true" />
+                            {item.badge > 0 && (
+                              <span
+                                className="absolute -right-2 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded px-1 font-mono-meta text-[10px] font-bold"
+                                style={{
+                                  backgroundColor: isActive ? '#C6FF33' : 'var(--color-btn-primary)',
+                                  color: isActive ? '#111019' : 'var(--color-btn-primary-text)',
+                                }}
+                              >
+                                {item.badge > 99 ? '99+' : item.badge}
+                              </span>
+                            )}
+                          </span>
+                          <span className="truncate">{item.label}</span>
+                        </>
+                      )}
+                    </NavLink>
+                  )
+                })}
+              </nav>
 
-          {/* Who to follow */}
-          <section className="hc-card rounded-2xl p-4">
-            <h2 className="mb-2 text-base font-bold">Who to follow</h2>
-            {suggestions && suggestions.length > 0 ? (
-              <div>
-                {suggestions.map((u) => (
-                  <UserRow key={u.id} user={u} compact />
-                ))}
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={() => openCompose({ kind: 'new' })}
+                  className="hc-btn-primary hc-shadow-sm w-full py-2.5 text-sm font-bold tracking-tight"
+                  aria-label="Create new post"
+                >
+                  <Feather className="h-4 w-4" aria-hidden="true" />
+                  <span>New post</span>
+                </button>
               </div>
-            ) : (
-              <p className="text-xs" style={{ color: 'var(--color-muted)' }}>
-                No suggestions right now.
-              </p>
-            )}
-          </section>
+            </div>
 
-          <footer className="flex flex-wrap gap-x-3 gap-y-1 px-2 text-xs" style={{ color: 'var(--color-muted)' }}>
-            <Link to="/privacy" className="hover:underline">
-              Privacy
-            </Link>
-            <Link to="/terms" className="hover:underline">
-              Terms
-            </Link>
-            <Link to="/guidelines" className="hover:underline">
-              Guidelines
-            </Link>
-            <span>© {CURRENT_YEAR} HayonCampus</span>
-          </footer>
-        </aside>
+            <div className="space-y-2 border-t pt-3" style={{ borderColor: 'var(--color-border)' }}>
+              <ThemeToggle showLabel className="w-full justify-start" />
+              {me && (
+                <Link
+                  to={profilePath}
+                  className="flex items-center gap-2.5 rounded border p-2 hc-hover"
+                  style={{
+                    borderColor: 'var(--color-border)',
+                    backgroundColor: 'var(--color-card)',
+                  }}
+                >
+                  <Avatar src={me.avatarUrl} name={me.displayName} size="sm" />
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-sm font-semibold">{me.displayName}</div>
+                    <div className="font-mono-meta truncate text-xs" style={{ color: 'var(--color-muted)' }}>
+                      @{me.handle}
+                    </div>
+                  </div>
+                </Link>
+              )}
+            </div>
+          </aside>
+
+          {/* Center Main Column */}
+          <main
+            className="min-h-screen w-full max-w-[640px] flex-1 pb-24 md:border-x md:pb-8"
+            style={{
+              borderColor: 'var(--color-border)',
+              backgroundColor: 'var(--bg-canvas)',
+            }}
+          >
+            {children}
+          </main>
+
+          {/* Right Noticeboard Sidebar (lg+) */}
+          <aside className="sticky top-0 hidden h-screen w-[300px] shrink-0 space-y-4 overflow-y-auto px-4 py-4 lg:block xl:w-[320px]">
+            <search>
+              <form onSubmit={handleSearch} className="relative">
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
+                  style={{ color: 'var(--color-muted)' }}
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={searchInput}
+                  onChange={(e) => setSearchInput(e.target.value)}
+                  placeholder="Search posts, @handles, #tags"
+                  aria-label="Search HayonCampus"
+                  className="hc-input pl-9 text-sm"
+                />
+              </form>
+            </search>
+
+            {/* Campus Conversations (real trending hashtags) */}
+            <section className="hc-card hc-shadow-sm p-4">
+              <h2 className="hc-section-label mb-3">Campus conversations</h2>
+              {trending && trending.length > 0 ? (
+                <ul className="space-y-1.5">
+                  {trending.slice(0, 6).map((t) => (
+                    <li key={t.tag}>
+                      <Link
+                        to={`/hashtag/${encodeURIComponent(t.tag)}`}
+                        className="flex items-center justify-between gap-2 rounded px-2 py-1.5 hc-hover"
+                      >
+                        <span
+                          className="font-mono-meta truncate text-sm font-bold"
+                          style={{ color: 'var(--color-link)' }}
+                        >
+                          #{t.tag}
+                        </span>
+                        <span
+                          className="font-mono-meta shrink-0 text-xs"
+                          style={{ color: 'var(--color-muted)' }}
+                        >
+                          {t.postCount} {t.postCount === 1 ? 'post' : 'posts'}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-xs leading-relaxed" style={{ color: 'var(--color-muted)' }}>
+                  No active #tags yet. Add a hashtag to your post to start a campus topic.
+                </p>
+              )}
+            </section>
+
+            {/* Verified Students (only shown when real suggestions exist) */}
+            {suggestions && suggestions.length > 0 && (
+              <section className="hc-card hc-shadow-sm p-4">
+                <h2 className="hc-section-label mb-2.5">Students to follow</h2>
+                <div className="divide-y" style={{ borderColor: 'var(--color-border)' }}>
+                  {suggestions.map((u) => (
+                    <UserRow key={u.id} user={u} compact />
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <footer
+              className="flex flex-wrap gap-x-3 gap-y-1 px-1 text-xs"
+              style={{ color: 'var(--color-muted)' }}
+            >
+              <Link to="/privacy" className="hover:underline">
+                Privacy
+              </Link>
+              <Link to="/terms" className="hover:underline">
+                Terms
+              </Link>
+              <Link to="/guidelines" className="hover:underline">
+                Guidelines
+              </Link>
+              <span>© {CURRENT_YEAR} HayonCampus</span>
+            </footer>
+          </aside>
+        </div>
       </div>
 
       {/* Mobile Floating Compose Button */}
       <button
         type="button"
         onClick={() => openCompose({ kind: 'new' })}
-        aria-label="New post"
-        className="hc-btn-primary fixed bottom-20 right-4 z-30 h-12 w-12 rounded p-0 md:hidden"
+        aria-label="Create new post"
+        className="hc-btn-primary hc-shadow-sm fixed bottom-20 right-4 z-30 h-12 w-12 p-0 md:hidden"
       >
-        <Feather className="h-5 w-5" />
+        <Feather className="h-5 w-5" aria-hidden="true" />
       </button>
 
-      {/* Mobile Bottom Tab Bar */}
+      {/* Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Mobile navigation"
-        className="hc-glass fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t py-2 md:hidden"
+        className="hc-glass fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t px-2 py-2 md:hidden"
         style={{ borderColor: 'var(--color-border)' }}
       >
         {[
@@ -289,6 +302,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           { to: '/notifications', label: 'Notifications', icon: Bell, badge: notifCount },
           { to: '/messages', label: 'Messages', icon: Mail, badge: msgCount },
           { to: profilePath, label: 'Profile', icon: User, badge: 0 },
+          ...(isMod ? [{ to: '/moderation', label: 'Moderation', icon: ShieldAlert, badge: 0 }] : []),
         ].map((item) => {
           const Icon = item.icon
           return (
@@ -296,22 +310,30 @@ export function AppShell({ children }: { children: ReactNode }) {
               key={item.to}
               to={item.to}
               aria-label={item.label}
-              className="relative rounded-full p-2"
+              className={({ isActive }) =>
+                `relative flex h-11 w-11 items-center justify-center rounded transition-colors ${
+                  isActive ? 'hc-nav-active' : 'hc-hover'
+                }`
+              }
               style={({ isActive }) => ({
-                color: isActive ? 'var(--accent-text)' : 'var(--text-muted)',
+                color: isActive ? '#FFFFFF' : 'var(--text-muted)',
               })}
             >
-              <Icon className="h-5 w-5" />
-              {item.badge > 0 && (
-                <span
-                  className="absolute right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-bold"
-                  style={{
-                    backgroundColor: 'var(--color-btn-primary)',
-                    color: 'var(--color-btn-primary-text)',
-                  }}
-                >
-                  {item.badge > 9 ? '9+' : item.badge}
-                </span>
+              {({ isActive }) => (
+                <>
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                  {item.badge > 0 && (
+                    <span
+                      className="absolute right-1 top-1 flex h-4 min-w-[16px] items-center justify-center rounded px-1 font-mono-meta text-[10px] font-bold"
+                      style={{
+                        backgroundColor: isActive ? '#C6FF33' : 'var(--color-btn-primary)',
+                        color: isActive ? '#111019' : 'var(--color-btn-primary-text)',
+                      }}
+                    >
+                      {item.badge > 9 ? '9+' : item.badge}
+                    </span>
+                  )}
+                </>
               )}
             </NavLink>
           )

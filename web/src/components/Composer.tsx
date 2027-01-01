@@ -1,5 +1,5 @@
-import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
-import { ImagePlus, Loader2, X } from 'lucide-react'
+import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+import { ImagePlus, Loader2, ShieldCheck, X } from 'lucide-react'
 import { useQueryClient } from '@tanstack/react-query'
 import { Avatar } from './Avatar.tsx'
 import { VerifiedBadge } from './VerifiedBadge.tsx'
@@ -24,6 +24,7 @@ type ComposerProps = {
   quoteOf?: Post
   placeholder?: string
   submitLabel?: string
+  draftRequest?: { text: string; seq: number } | null
   onPosted?: (post: Post) => void
 }
 
@@ -32,16 +33,35 @@ export function Composer({
   quoteOf,
   placeholder,
   submitLabel,
+  draftRequest,
   onPosted,
 }: ComposerProps) {
   const { data: me } = useMe()
   const queryClient = useQueryClient()
   const toast = useToast()
   const fileInputRef = useRef<HTMLInputElement | null>(null)
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null)
+  const exifNoteId = useId()
 
   const [body, setBody] = useState('')
+  const [appliedDraftSeq, setAppliedDraftSeq] = useState<number>(0)
   const [images, setImages] = useState<PendingImage[]>([])
   const [submitting, setSubmitting] = useState(false)
+
+  if (draftRequest && draftRequest.seq !== appliedDraftSeq) {
+    setAppliedDraftSeq(draftRequest.seq)
+    setBody(draftRequest.text)
+  }
+
+  useEffect(() => {
+    if (!draftRequest) return
+    const el = textareaRef.current
+    if (el) {
+      el.focus()
+      const len = draftRequest.text.length
+      el.setSelectionRange(len, len)
+    }
+  }, [draftRequest])
 
   const remaining = LIMITS.postBodyMax - body.length
   const anyUploading = images.some((img) => img.uploading)
@@ -179,7 +199,7 @@ export function Composer({
     <form onSubmit={handleSubmit} className="space-y-3">
       {replyTo && (
         <div
-          className="rounded-xl border p-3 text-sm"
+          className="rounded border p-3 text-sm"
           style={{ borderColor: 'var(--color-border)', backgroundColor: 'var(--color-surface-hover)' }}
         >
           <div className="mb-1 flex items-center gap-1.5 text-xs" style={{ color: 'var(--color-muted)' }}>
@@ -196,6 +216,7 @@ export function Composer({
         <Avatar src={me?.avatarUrl} name={me?.displayName ?? 'You'} size="md" />
         <div className="min-w-0 flex-1">
           <textarea
+            ref={textareaRef}
             value={body}
             onChange={(e) => setBody(e.target.value)}
             placeholder={placeholder ?? defaultPlaceholder}
@@ -211,7 +232,7 @@ export function Composer({
               {images.map((img) => (
                 <div
                   key={img.localId}
-                  className="overflow-hidden rounded-xl border"
+                  className="overflow-hidden rounded border"
                   style={{ borderColor: 'var(--color-border)' }}
                 >
                   <div className="relative">
@@ -229,7 +250,7 @@ export function Composer({
                       type="button"
                       onClick={() => removeImage(img.localId)}
                       aria-label="Remove image"
-                      className="absolute right-1.5 top-1.5 rounded-full bg-black/75 p-1 text-white hover:bg-black"
+                      className="absolute right-1.5 top-1.5 rounded bg-black/80 p-1 text-white hover:bg-black"
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -242,7 +263,7 @@ export function Composer({
                       placeholder="Add alt text (optional)"
                       maxLength={300}
                       aria-label="Image alt text"
-                      className="w-full rounded-md border px-2 py-1 text-xs"
+                      className="w-full rounded border px-2 py-1 text-xs"
                     />
                     {img.error && (
                       <p className="mt-1 text-[11px]" style={{ color: 'var(--color-danger)' }}>
@@ -257,7 +278,7 @@ export function Composer({
 
           {quoteOf && (
             <div
-              className="mt-2 rounded-xl border p-3 text-sm"
+              className="mt-2 rounded border p-3 text-sm"
               style={{ borderColor: 'var(--color-border)' }}
             >
               <div className="flex items-center gap-1.5">
@@ -276,7 +297,7 @@ export function Composer({
             className="mt-3 flex items-center justify-between border-t pt-2.5"
             style={{ borderColor: 'var(--color-border)' }}
           >
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-2">
               <input
                 ref={fileInputRef}
                 type="file"
@@ -290,14 +311,21 @@ export function Composer({
                 onClick={() => fileInputRef.current?.click()}
                 disabled={images.length >= LIMITS.postMediaMax || submitting}
                 aria-label="Attach images"
-                title={`Attach images (${images.length}/${LIMITS.postMediaMax})`}
-                className="hc-btn-ghost p-2 disabled:opacity-40"
-                style={{ color: 'var(--color-link)' }}
+                aria-describedby={exifNoteId}
+                title={`Attach images (${images.length}/${LIMITS.postMediaMax}) — EXIF metadata stripped automatically`}
+                className="hc-btn-secondary gap-1.5 px-2.5 py-1.5 text-xs font-semibold disabled:opacity-40"
               >
-                <ImagePlus className="h-5 w-5" />
+                <ImagePlus className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden sm:inline">Photo</span>
               </button>
-              <span className="text-xs" style={{ color: 'var(--color-muted)' }}>
-                EXIF stripped automatically
+              <span
+                id={exifNoteId}
+                className="inline-flex items-center gap-1 text-[11px]"
+                style={{ color: 'var(--color-muted)' }}
+                title="Location and camera EXIF metadata are stripped automatically from uploaded images."
+              >
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="sr-only sm:not-sr-only">EXIF stripped</span>
               </span>
             </div>
 
