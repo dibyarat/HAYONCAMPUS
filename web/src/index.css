@@ -360,7 +360,7 @@ textarea::placeholder {
   background-color: var(--color-btn-primary);
   color: var(--color-btn-primary-text);
   font-weight: 700;
-  border-radius: 9999px;
+  border-radius: 4px;
   padding: 0.62rem 1.4rem;
   transition: background-color 150ms ease-out, transform 150ms ease-out, opacity 150ms ease-out;
   cursor: pointer;
@@ -389,7 +389,7 @@ textarea::placeholder {
   background-color: var(--hc-violet);
   color: var(--hc-white);
   font-weight: 600;
-  border-radius: 9999px;
+  border-radius: 4px;
   padding: 0.6rem 1.35rem;
   transition: background-color 150ms ease-out, transform 150ms ease-out;
   cursor: pointer;
@@ -413,7 +413,7 @@ textarea::placeholder {
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
   font-weight: 600;
-  border-radius: 9999px;
+  border-radius: 4px;
   padding: 0.55rem 1.25rem;
   transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out;
   cursor: pointer;
@@ -441,7 +441,7 @@ textarea::placeholder {
   background-color: var(--color-danger);
   color: var(--md-on-error);
   font-weight: 600;
-  border-radius: 9999px;
+  border-radius: 4px;
   padding: 0.55rem 1.25rem;
   transition: opacity 150ms ease-out, transform 150ms ease-out;
   cursor: pointer;
@@ -463,7 +463,7 @@ textarea::placeholder {
   gap: 0.5rem;
   background-color: transparent;
   color: var(--text-primary);
-  border-radius: 9999px;
+  border-radius: 4px;
   padding: 0.5rem 0.9rem;
   transition: background-color 150ms ease-out;
   cursor: pointer;

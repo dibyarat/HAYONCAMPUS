@@ -390,7 +390,7 @@ export function LandingPage() {
                     </div>
 
                     <div
-                      className="inline-flex rounded-full border p-0.5 text-xs"
+                      className="inline-flex rounded border p-0.5 text-xs"
                       style={{
                         borderColor: 'var(--border-subtle)',
                         backgroundColor: 'var(--bg-nested)',
@@ -412,7 +412,7 @@ export function LandingPage() {
                             role="tab"
                             aria-selected={active}
                             onClick={() => setHeroTab(tab.id)}
-                            className="relative cursor-pointer rounded-full px-3 py-1 font-semibold transition-colors"
+                            className="relative cursor-pointer rounded px-3 py-1 font-semibold transition-colors"
                             style={{
                               color: active ? '#FFFFFF' : 'var(--text-muted)',
                             }}
@@ -421,7 +421,7 @@ export function LandingPage() {
                               <motion.span
                                 layoutId="heroPostModePill"
                                 transition={{ duration: 0.2, ease: PANEL_EASE }}
-                                className="absolute inset-0 rounded-full"
+                                className="absolute inset-0 rounded"
                                 style={{ backgroundColor: '#7D39EB' }}
                               />
                             )}
@@ -994,7 +994,7 @@ export function LandingPage() {
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   to="/signup"
-                  className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-transform hover:-translate-y-0.5 active:scale-[0.97] sm:text-base"
+                  className="inline-flex items-center gap-2 rounded px-6 py-3 text-sm font-bold transition-transform hover:-translate-y-0.5 active:scale-[0.97] sm:text-base"
                   style={{ backgroundColor: '#C6FF33', color: '#000000' }}
                 >
                   Join HayonCampus
@@ -1004,7 +1004,7 @@ export function LandingPage() {
                   href={CAMPASSIST_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-black/40 sm:text-base"
+                  className="inline-flex items-center gap-2 rounded border border-white/30 bg-black/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-black/40 sm:text-base"
                 >
                   Go to CampAssist
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />

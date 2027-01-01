@@ -362,7 +362,7 @@ export function MessagesPage() {
               type="submit"
               disabled={!draft.trim() || sending}
               aria-label="Send message"
-              className="hc-btn-primary h-[42px] w-[42px] shrink-0 rounded-full p-0"
+              className="hc-btn-primary h-[42px] w-[42px] shrink-0 rounded p-0"
             >
               <Send className="h-4 w-4" />
             </button>
