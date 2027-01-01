@@ -55,16 +55,16 @@ export function GlobalNetworkCanvas({
     const palette = () =>
       isDark()
         ? {
-            primary: 0xb4c5ff,
-            secondary: 0xffb1c7,
-            tertiary: 0x6bd8cb,
-            wire: 0x434655,
+            primary: 0xc6ff33, // Acid Lime #C6FF33
+            secondary: 0x7d39eb, // Brand Violet #7D39EB
+            tertiary: 0xffffff, // Crisp White #FFFFFF
+            wire: 0x3f3f4a,
           }
         : {
-            primary: 0x004ac6,
-            secondary: 0xb5005d,
-            tertiary: 0x006058,
-            wire: 0x9aa0b8,
+            primary: 0x7d39eb, // Brand Violet #7D39EB
+            secondary: 0x000000, // Jet Black #000000
+            tertiary: 0x84cc16, // Grounded Lime
+            wire: 0xb4b4c2,
           }
 
     const group = new THREE.Group()
